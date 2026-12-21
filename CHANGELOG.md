@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.11.1 (2026-12-21)
+
+- New social preview image (`.github/social-preview.png`): what GuShot does in one line, a real screenshot from the demo, and real `gushot` output.
+
 ## 1.11.0 (2026-12-21)
 
 - New `gushot-runner` subagent (`agents/gushot-runner.md`): runs GuShot in its own context and returns a short summary. kwav uses it for `/kwav guide`.
