@@ -31,7 +31,7 @@ The skill tells the agent to use GuShot instead of taking screenshots by hand or
 ### Claude Code
 
 ```
-/plugin marketplace add rombyar/gushot
+/plugin marketplace add karsawave/gushot
 /plugin install gushot@gushot
 ```
 
@@ -40,13 +40,13 @@ The skill tells the agent to use GuShot instead of taking screenshots by hand or
 Copy the skill folder into `~/.agents/skills/`, which all four read:
 
 ```bash
-git clone https://github.com/rombyar/gushot.git
+git clone https://github.com/karsawave/gushot.git
 mkdir -p ~/.agents/skills
 cp -r gushot/skills/gushot ~/.agents/skills/
 ```
 
 ```powershell
-git clone https://github.com/rombyar/gushot.git
+git clone https://github.com/karsawave/gushot.git
 New-Item -ItemType Directory -Force "$HOME\.agents\skills" | Out-Null
 Copy-Item -Recurse gushot\skills\gushot "$HOME\.agents\skills\"
 ```
@@ -54,7 +54,7 @@ Copy-Item -Recurse gushot\skills\gushot "$HOME\.agents\skills\"
 Gemini CLI can also install it directly:
 
 ```bash
-gemini skills install https://github.com/rombyar/gushot.git --path skills/gushot
+gemini skills install https://github.com/karsawave/gushot.git --path skills/gushot
 ```
 
 The [main README](../../README.md#using-it-with-an-ai-agent) lists the folder each agent reads and how to call the skill.

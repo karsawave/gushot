@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- New `gushot-runner` subagent (`agents/gushot-runner.md`): runs GuShot in its own context and returns a short summary. kwav uses it for `/kwav guide`.
+- Repository links point to `karsawave/gushot`.
+
 ## 1.10.0 (2026-12-21)
 
 - The skill is renamed from `guide-screenshots` to `gushot` (folder `skills/gushot`). If you copied the skill, remove the old folder and copy `skills/gushot`.

@@ -1,6 +1,6 @@
 # GuShot
 
-[![test](https://github.com/rombyar/gushot/actions/workflows/test.yml/badge.svg)](https://github.com/rombyar/gushot/actions/workflows/test.yml)
+[![test](https://github.com/karsawave/gushot/actions/workflows/test.yml/badge.svg)](https://github.com/karsawave/gushot/actions/workflows/test.yml)
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 **English** · [Bahasa Indonesia](README.id.md)
@@ -221,7 +221,7 @@ The agent has to run commands on the same machine as your app, or one that can r
 Install it as a plugin:
 
 ```
-/plugin marketplace add rombyar/gushot
+/plugin marketplace add karsawave/gushot
 /plugin install gushot@gushot
 ```
 
@@ -257,17 +257,21 @@ Copy-Item -Recurse gushot\skills\gushot "$HOME\.agents\skills\"
 Gemini CLI can also install it straight from GitHub:
 
 ```bash
-gemini skills install https://github.com/rombyar/gushot.git --path skills/gushot
+gemini skills install https://github.com/karsawave/gushot.git --path skills/gushot
 ```
 
 For any other agent, check [the list of agents that support skills](https://agentskills.io) and its docs for the folder name. The skill folder has everything it needs; on the first run the agent installs its one dependency inside it.
 
 ### Updating
 
-Installed copies do not update themselves, so an agent can keep using an old skill without the newer rules. The version in use is `version` at the top of the skill's `SKILL.md`; compare it with [Releases](https://github.com/rombyar/gushot/releases).
+Installed copies do not update themselves, so an agent can keep using an old skill without the newer rules. The version in use is `version` at the top of the skill's `SKILL.md`; compare it with [Releases](https://github.com/karsawave/gushot/releases).
 
 - Claude Code plugin: `/plugin marketplace update gushot`, then update GuShot from `/plugin` (or uninstall and install it again), and start a new session.
 - Copied skill folder: `git pull` in your clone, copy `skills/gushot` over the old folder again, and run the `npm install` line from Quick start inside it.
+
+### Running it in a subagent
+
+The Claude Code plugin also installs the `gushot-runner` subagent ([agents/gushot-runner.md](agents/gushot-runner.md)). It runs GuShot in its own context and returns a short summary (OK and failed shots, changed images, files written), so the browser output does not fill the main conversation. [kwav](https://github.com/karsawave/kwav) uses it for `/kwav guide`. Copied skill folder instead of the plugin: copy `agents/gushot-runner.md` to `~/.claude/agents/`.
 
 ## Troubleshooting
 
@@ -303,7 +307,7 @@ Run the self-test before sending changes:
 node test/run.cjs
 ```
 
-It runs test configs against a local page and checks the results: English and Indonesian keys (each with one failing shot and one misspelled key on purpose), numbered highlights and notes, `scale`, `padding`, `--check`, the new/changed/unchanged report, `keepLogin`, `replaceText` and the `--md` skeleton, `video` (the recording part is skipped when ffmpeg is not installed), and a `--check` run of every example in `docs/` and `demo/`. CI runs the same test on Ubuntu, Windows, and macOS for every push and pull request; changes to `main` need it to pass. Conventions: config keys are English, with Indonesian aliases in the `ALIAS` map and in [aliases-id.md](skills/gushot/references/aliases-id.md); terminal messages exist in both `MSG.en` and `MSG.id`; every docs page comes as `name.md` and `name.id.md`; user-visible changes go under `## Unreleased` in [CHANGELOG.md](CHANGELOG.md). Bugs and ideas go in [issues](https://github.com/rombyar/gushot/issues/new/choose).
+It runs test configs against a local page and checks the results: English and Indonesian keys (each with one failing shot and one misspelled key on purpose), numbered highlights and notes, `scale`, `padding`, `--check`, the new/changed/unchanged report, `keepLogin`, `replaceText` and the `--md` skeleton, `video` (the recording part is skipped when ffmpeg is not installed), and a `--check` run of every example in `docs/` and `demo/`. CI runs the same test on Ubuntu, Windows, and macOS for every push and pull request; changes to `main` need it to pass. Conventions: config keys are English, with Indonesian aliases in the `ALIAS` map and in [aliases-id.md](skills/gushot/references/aliases-id.md); terminal messages exist in both `MSG.en` and `MSG.id`; every docs page comes as `name.md` and `name.id.md`; user-visible changes go under `## Unreleased` in [CHANGELOG.md](CHANGELOG.md). Bugs and ideas go in [issues](https://github.com/karsawave/gushot/issues/new/choose).
 
 ## License
 

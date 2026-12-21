@@ -13,7 +13,7 @@ flowchart LR
 
 - Node.js 18 atau lebih baru: `node --version`
 - Chrome atau Edge sudah terpasang
-- Repo sudah di-clone: `git clone https://github.com/rombyar/gushot.git`
+- Repo sudah di-clone: `git clone https://github.com/karsawave/gushot.git`
 
 ## Langkah 1: pasang dependensi
 

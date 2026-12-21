@@ -13,7 +13,7 @@ flowchart LR
 
 - Node.js 18 or newer: `node --version`
 - Chrome or Edge installed
-- The repo cloned: `git clone https://github.com/rombyar/gushot.git`
+- The repo cloned: `git clone https://github.com/karsawave/gushot.git`
 
 ## Step 1: install the dependency
 

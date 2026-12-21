@@ -31,7 +31,7 @@ Skill ini mengarahkan agen untuk memakai GuShot, bukan memotret manual atau menu
 ### Claude Code
 
 ```
-/plugin marketplace add rombyar/gushot
+/plugin marketplace add karsawave/gushot
 /plugin install gushot@gushot
 ```
 
@@ -40,13 +40,13 @@ Skill ini mengarahkan agen untuk memakai GuShot, bukan memotret manual atau menu
 Salin folder skill ke `~/.agents/skills/`, yang dibaca oleh keempatnya:
 
 ```bash
-git clone https://github.com/rombyar/gushot.git
+git clone https://github.com/karsawave/gushot.git
 mkdir -p ~/.agents/skills
 cp -r gushot/skills/gushot ~/.agents/skills/
 ```
 
 ```powershell
-git clone https://github.com/rombyar/gushot.git
+git clone https://github.com/karsawave/gushot.git
 New-Item -ItemType Directory -Force "$HOME\.agents\skills" | Out-Null
 Copy-Item -Recurse gushot\skills\gushot "$HOME\.agents\skills\"
 ```
@@ -54,7 +54,7 @@ Copy-Item -Recurse gushot\skills\gushot "$HOME\.agents\skills\"
 Gemini CLI juga bisa memasangnya langsung:
 
 ```bash
-gemini skills install https://github.com/rombyar/gushot.git --path skills/gushot
+gemini skills install https://github.com/karsawave/gushot.git --path skills/gushot
 ```
 
 [README utama](../../README.id.md#dipakai-lewat-agen-ai) mencantumkan folder yang dibaca setiap agen dan cara memanggil skill-nya.

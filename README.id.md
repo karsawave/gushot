@@ -1,6 +1,6 @@
 # GuShot
 
-[![test](https://github.com/rombyar/gushot/actions/workflows/test.yml/badge.svg)](https://github.com/rombyar/gushot/actions/workflows/test.yml)
+[![test](https://github.com/karsawave/gushot/actions/workflows/test.yml/badge.svg)](https://github.com/karsawave/gushot/actions/workflows/test.yml)
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 [English](README.md) · **Bahasa Indonesia**
@@ -225,7 +225,7 @@ Agennya harus bisa menjalankan perintah di komputer yang sama dengan aplikasi An
 Pasang sebagai plugin:
 
 ```
-/plugin marketplace add rombyar/gushot
+/plugin marketplace add karsawave/gushot
 /plugin install gushot@gushot
 ```
 
@@ -261,17 +261,21 @@ Dengan `~/.agents/skills/`, skill bisa dipakai di semua proyek Anda. Kalau ingin
 Gemini CLI juga bisa memasangnya langsung dari GitHub:
 
 ```bash
-gemini skills install https://github.com/rombyar/gushot.git --path skills/gushot
+gemini skills install https://github.com/karsawave/gushot.git --path skills/gushot
 ```
 
 Untuk agen lain, lihat [daftar agen yang mendukung skill](https://agentskills.io) dan dokumentasinya untuk nama foldernya. Folder skill sudah berisi semua yang dibutuhkan; saat pertama dipakai, agen akan memasang satu dependensinya di dalam folder itu.
 
 ### Memperbarui
 
-Salinan yang sudah terpasang tidak memperbarui dirinya sendiri, jadi agent bisa terus memakai skill lama tanpa aturan yang lebih baru. Versi yang dipakai tertulis di `version` di bagian atas `SKILL.md` skill; bandingkan dengan [Releases](https://github.com/rombyar/gushot/releases).
+Salinan yang sudah terpasang tidak memperbarui dirinya sendiri, jadi agent bisa terus memakai skill lama tanpa aturan yang lebih baru. Versi yang dipakai tertulis di `version` di bagian atas `SKILL.md` skill; bandingkan dengan [Releases](https://github.com/karsawave/gushot/releases).
 
 - Plugin Claude Code: `/plugin marketplace update gushot`, lalu perbarui GuShot dari `/plugin` (atau uninstall lalu install lagi), dan mulai sesi baru.
 - Folder skill yang disalin: `git pull` di clone Anda, salin ulang `skills/gushot` menimpa folder lama, lalu jalankan baris `npm install` dari Mulai cepat di dalamnya.
+
+### Dijalankan di subagent
+
+Plugin Claude Code juga memasang subagent `gushot-runner` ([agents/gushot-runner.md](agents/gushot-runner.md)). Subagent ini menjalankan GuShot di konteksnya sendiri lalu mengembalikan ringkasan pendek (shot yang OK dan gagal, gambar yang berubah, file yang ditulis), jadi output browser tidak memenuhi percakapan utama. [kwav](https://github.com/karsawave/kwav) memakainya untuk `/kwav guide`. Kalau Anda menyalin folder skill, bukan memasang plugin: salin `agents/gushot-runner.md` ke `~/.claude/agents/`.
 
 ## Masalah umum
 
@@ -303,7 +307,7 @@ Jalankan uji mandiri sebelum mengirim perubahan:
 node test/run.cjs
 ```
 
-Uji ini menjalankan config uji terhadap halaman lokal lalu memeriksa hasilnya: kunci Inggris dan Indonesia (masing-masing sengaja berisi satu shot yang gagal dan satu kunci yang salah ketik), sorotan bernomor dan keterangan, `scale`, `padding`, `--check`, laporan new/changed/unchanged, `keepLogin`, `replaceText` dan kerangka `--md`, `video` (bagian rekaman dilewati kalau ffmpeg tidak terpasang), serta `--check` untuk semua contoh di `docs/` dan `demo/`. CI menjalankan uji yang sama di Ubuntu, Windows, dan macOS setiap push dan pull request; perubahan ke `main` harus lulus uji ini. Aturan pengembangan: kunci config berbahasa Inggris, dengan alias Indonesia di map `ALIAS` dan di [aliases-id.md](skills/gushot/references/aliases-id.md); pesan terminal ada di `MSG.en` dan `MSG.id`; setiap halaman dokumentasi berpasangan `nama.md` dan `nama.id.md`; perubahan yang terlihat pengguna dicatat di bagian `## Unreleased` di [CHANGELOG.md](CHANGELOG.md). Laporan bug dan ide fitur lewat [issues](https://github.com/rombyar/gushot/issues/new/choose).
+Uji ini menjalankan config uji terhadap halaman lokal lalu memeriksa hasilnya: kunci Inggris dan Indonesia (masing-masing sengaja berisi satu shot yang gagal dan satu kunci yang salah ketik), sorotan bernomor dan keterangan, `scale`, `padding`, `--check`, laporan new/changed/unchanged, `keepLogin`, `replaceText` dan kerangka `--md`, `video` (bagian rekaman dilewati kalau ffmpeg tidak terpasang), serta `--check` untuk semua contoh di `docs/` dan `demo/`. CI menjalankan uji yang sama di Ubuntu, Windows, dan macOS setiap push dan pull request; perubahan ke `main` harus lulus uji ini. Aturan pengembangan: kunci config berbahasa Inggris, dengan alias Indonesia di map `ALIAS` dan di [aliases-id.md](skills/gushot/references/aliases-id.md); pesan terminal ada di `MSG.en` dan `MSG.id`; setiap halaman dokumentasi berpasangan `nama.md` dan `nama.id.md`; perubahan yang terlihat pengguna dicatat di bagian `## Unreleased` di [CHANGELOG.md](CHANGELOG.md). Laporan bug dan ide fitur lewat [issues](https://github.com/karsawave/gushot/issues/new/choose).
 
 ## Lisensi
 
