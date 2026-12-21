@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.11.0 (2026-12-21)
 
 - New `gushot-runner` subagent (`agents/gushot-runner.md`): runs GuShot in its own context and returns a short summary. kwav uses it for `/kwav guide`.
 - Repository links point to `karsawave/gushot`.
