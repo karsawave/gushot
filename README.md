@@ -57,8 +57,8 @@ Get the code and install the one dependency (`puppeteer-core`, which drives your
 ```bash
 git clone https://github.com/karsawave/gushot.git
 cd gushot
-npm install --omit=dev --prefix skills/guide-screenshots/scripts
-npm install -g ./skills/guide-screenshots/scripts
+npm install --omit=dev --prefix skills/gushot/scripts
+npm install -g ./skills/gushot/scripts
 ```
 
 Try it on the demo app that ships with the repo:
@@ -147,7 +147,7 @@ Selectors are normal CSS selectors. Paths in the config, like `out` and `otp.fil
 
 **Secrets:** never write passwords in the config. `{{APP_PASSWORD}}` is replaced with the `APP_PASSWORD` environment variable when the config is loaded.
 
-Every key and step, including `select`, `press`, `scrollTo`, `hide`, `theme`, and running a shell command before a shot: [REFERENCE.md](skills/guide-screenshots/references/REFERENCE.md). A larger example with OTP: [config.example.json](skills/guide-screenshots/assets/config.example.json).
+Every key and step, including `select`, `press`, `scrollTo`, `hide`, `theme`, and running a shell command before a shot: [REFERENCE.md](skills/gushot/references/REFERENCE.md). A larger example with OTP: [config.example.json](skills/gushot/assets/config.example.json).
 
 ## Running
 
@@ -173,12 +173,12 @@ gushot --check --guide guide.md    # check the guide's images and captions again
 
 ## Using it with an AI agent
 
-GuShot is also an [Agent Skill](https://agentskills.io). Once installed, you ask the agent in plain words ("make screenshots of the login page and the dashboard for the user guide"). It reads your app's code to work out the login flow, writes the config, runs it, and checks the images. When it also writes the guide text, it follows [writing.md](skills/guide-screenshots/references/writing.md) and your project's own style file, if you have one.
+GuShot is also an [Agent Skill](https://agentskills.io). Once installed, you ask the agent in plain words ("make screenshots of the login page and the dashboard for the user guide"). It reads your app's code to work out the login flow, writes the config, runs it, and checks the images. When it also writes the guide text, it follows [writing.md](skills/gushot/references/writing.md) and your project's own style file, if you have one.
 
 For a first guide, copy this prompt, fill in the `[...]` parts, and send it to the agent. Delete any line that does not apply.
 
 ```
-Use GuShot (the guide-screenshots skill) to make a user guide for [APP NAME].
+Use GuShot (the gushot skill) to make a user guide for [APP NAME].
 
 - App URL: [URL, e.g. http://localhost:3000]
 - Login: user [USERNAME/EMAIL], password in the env var [ENV_NAME, e.g. APP_PASSWORD]
@@ -196,7 +196,7 @@ Look at the app first and show me the list of shots before you capture.
 Filled in, for an inventory app:
 
 ```
-Use GuShot (the guide-screenshots skill) to make a user guide for StockPro.
+Use GuShot (the gushot skill) to make a user guide for StockPro.
 
 - App URL: http://localhost:8000
 - Login: user admin@stockpro.test, password in the env var APP_PASSWORD
@@ -225,39 +225,39 @@ Install it as a plugin:
 /plugin install gushot@gushot
 ```
 
-Then, in your project: `/guide-screenshots capture the login page and the dashboard`.
+Then, in your project: `/gushot capture the login page and the dashboard`.
 
 ### Codex, GitHub Copilot, Cursor, Gemini CLI, and others
 
-Most agents load skills from a `skills` folder. Copy the `guide-screenshots` folder there:
+Most agents load skills from a `skills` folder. Copy the `gushot` folder there:
 
 ```bash
 git clone https://github.com/karsawave/gushot.git
 mkdir -p ~/.agents/skills
-cp -r gushot/skills/guide-screenshots ~/.agents/skills/
+cp -r gushot/skills/gushot ~/.agents/skills/
 ```
 
 ```powershell
 # Windows PowerShell
 git clone https://github.com/karsawave/gushot.git
 New-Item -ItemType Directory -Force "$HOME\.agents\skills" | Out-Null
-Copy-Item -Recurse gushot\skills\guide-screenshots "$HOME\.agents\skills\"
+Copy-Item -Recurse gushot\skills\gushot "$HOME\.agents\skills\"
 ```
 
 `~/.agents/skills/` makes the skill available in all your projects. To share it with a team instead, copy it into `.agents/skills/` inside the project and commit it.
 
 | Agent | Folder it reads (personal / project) | How to call the skill |
 |---|---|---|
-| [Codex](https://learn.chatgpt.com/docs/build-skills) (CLI, IDE) | `~/.agents/skills/` / `.agents/skills/` | type `$guide-screenshots`, or just describe the task |
-| [GitHub Copilot](https://code.visualstudio.com/docs/copilot/customization/agent-skills) (VS Code agent mode) | `~/.agents/skills/`, `~/.copilot/skills/` / `.agents/skills/`, `.github/skills/` | type `/guide-screenshots` in chat |
-| [Cursor](https://cursor.com/docs/context/skills) | `~/.agents/skills/`, `~/.cursor/skills/` / `.agents/skills/`, `.cursor/skills/` | type `/guide-screenshots` in Agent chat |
+| [Codex](https://learn.chatgpt.com/docs/build-skills) (CLI, IDE) | `~/.agents/skills/` / `.agents/skills/` | type `$gushot`, or just describe the task |
+| [GitHub Copilot](https://code.visualstudio.com/docs/copilot/customization/agent-skills) (VS Code agent mode) | `~/.agents/skills/`, `~/.copilot/skills/` / `.agents/skills/`, `.github/skills/` | type `/gushot` in chat |
+| [Cursor](https://cursor.com/docs/context/skills) | `~/.agents/skills/`, `~/.cursor/skills/` / `.agents/skills/`, `.cursor/skills/` | type `/gushot` in Agent chat |
 | [Gemini CLI](https://geminicli.com/docs/cli/skills/) | `~/.agents/skills/`, `~/.gemini/skills/` / `.agents/skills/`, `.gemini/skills/` | describe the task; Gemini asks to activate the skill |
-| Claude Code without the plugin | `~/.claude/skills/` / `.claude/skills/` | type `/guide-screenshots` |
+| Claude Code without the plugin | `~/.claude/skills/` / `.claude/skills/` | type `/gushot` |
 
 Gemini CLI can also install it straight from GitHub:
 
 ```bash
-gemini skills install https://github.com/rombyar/gushot.git --path skills/guide-screenshots
+gemini skills install https://github.com/rombyar/gushot.git --path skills/gushot
 ```
 
 For any other agent, check [the list of agents that support skills](https://agentskills.io) and its docs for the folder name. The skill folder has everything it needs; on the first run the agent installs its one dependency inside it.
@@ -267,7 +267,7 @@ For any other agent, check [the list of agents that support skills](https://agen
 Installed copies do not update themselves, so an agent can keep using an old skill without the newer rules. The version in use is `version` at the top of the skill's `SKILL.md`; compare it with [Releases](https://github.com/rombyar/gushot/releases).
 
 - Claude Code plugin: `/plugin marketplace update gushot`, then update GuShot from `/plugin` (or uninstall and install it again), and start a new session.
-- Copied skill folder: `git pull` in your clone, copy `skills/guide-screenshots` over the old folder again, and run the `npm install` line from Quick start inside it.
+- Copied skill folder: `git pull` in your clone, copy `skills/gushot` over the old folder again, and run the `npm install` line from Quick start inside it.
 
 ## Troubleshooting
 
@@ -284,12 +284,12 @@ Use sample data from seeders, not real customer data. Blur anything personal any
 
 ## Indonesian
 
-Indonesian config keys (`buka`, `klik`, `sorot`, ...) work as aliases of the English ones, see [aliases-id.md](skills/guide-screenshots/references/aliases-id.md). `"lang": "id"` or `GUSHOT_LANG=id` switches the terminal messages to Indonesian.
+Indonesian config keys (`buka`, `klik`, `sorot`, ...) work as aliases of the English ones, see [aliases-id.md](skills/gushot/references/aliases-id.md). `"lang": "id"` or `GUSHOT_LANG=id` switches the terminal messages to Indonesian.
 
 ## Contributing
 
 ```
-skills/guide-screenshots/   the skill: SKILL.md, scripts/shot.cjs, references, example config
+skills/gushot/   the skill: SKILL.md, scripts/shot.cjs, references, example config
 demo/                       demo app, its config, and the screenshots/video it produces
 docs/                       tutorials, each with a runnable example config
 test/                       self-test (no server needed)
@@ -303,7 +303,7 @@ Run the self-test before sending changes:
 node test/run.cjs
 ```
 
-It runs test configs against a local page and checks the results: English and Indonesian keys (each with one failing shot and one misspelled key on purpose), numbered highlights and notes, `scale`, `padding`, `--check`, the new/changed/unchanged report, `keepLogin`, `replaceText` and the `--md` skeleton, `video` (the recording part is skipped when ffmpeg is not installed), and a `--check` run of every example in `docs/` and `demo/`. CI runs the same test on Ubuntu, Windows, and macOS for every push and pull request; changes to `main` need it to pass. Conventions: config keys are English, with Indonesian aliases in the `ALIAS` map and in [aliases-id.md](skills/guide-screenshots/references/aliases-id.md); terminal messages exist in both `MSG.en` and `MSG.id`; every docs page comes as `name.md` and `name.id.md`; user-visible changes go under `## Unreleased` in [CHANGELOG.md](CHANGELOG.md). Bugs and ideas go in [issues](https://github.com/rombyar/gushot/issues/new/choose).
+It runs test configs against a local page and checks the results: English and Indonesian keys (each with one failing shot and one misspelled key on purpose), numbered highlights and notes, `scale`, `padding`, `--check`, the new/changed/unchanged report, `keepLogin`, `replaceText` and the `--md` skeleton, `video` (the recording part is skipped when ffmpeg is not installed), and a `--check` run of every example in `docs/` and `demo/`. CI runs the same test on Ubuntu, Windows, and macOS for every push and pull request; changes to `main` need it to pass. Conventions: config keys are English, with Indonesian aliases in the `ALIAS` map and in [aliases-id.md](skills/gushot/references/aliases-id.md); terminal messages exist in both `MSG.en` and `MSG.id`; every docs page comes as `name.md` and `name.id.md`; user-visible changes go under `## Unreleased` in [CHANGELOG.md](CHANGELOG.md). Bugs and ideas go in [issues](https://github.com/rombyar/gushot/issues/new/choose).
 
 ## License
 

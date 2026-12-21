@@ -8,7 +8,7 @@ const os = require('os');
 const { pathToFileURL } = require('url');
 const { execFileSync } = require('child_process');
 const REPO = path.resolve(__dirname, '../..');
-const puppeteer = require(path.join(REPO, 'skills/guide-screenshots/scripts/node_modules/puppeteer-core'));
+const puppeteer = require(path.join(REPO, 'skills/gushot/scripts/node_modules/puppeteer-core'));
 const OUT = fs.mkdtempSync(path.join(os.tmpdir(), 'gushot-video-')); // intermediate .webm scenes
 // Same browser search as findChrome() in shot.cjs (kept short here; CHROME_PATH overrides).
 const CHROME = process.env.CHROME_PATH || [

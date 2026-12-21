@@ -17,19 +17,19 @@ A fake orders app, "Kedai Orders", in a single HTML file, and the GuShot config 
 Install the dependency once, from the repo root:
 
 ```bash
-npm install --omit=dev --prefix skills/guide-screenshots/scripts
+npm install --omit=dev --prefix skills/gushot/scripts
 ```
 
 Then, from this folder:
 
 ```bash
 # macOS / Linux / Git Bash
-DEMO_PASSWORD=demo node ../skills/guide-screenshots/scripts/shot.cjs gushot.json
+DEMO_PASSWORD=demo node ../skills/gushot/scripts/shot.cjs gushot.json
 ```
 
 ```powershell
 # Windows PowerShell
-$env:DEMO_PASSWORD='demo'; node ../skills/guide-screenshots/scripts/shot.cjs gushot.json
+$env:DEMO_PASSWORD='demo'; node ../skills/gushot/scripts/shot.cjs gushot.json
 ```
 
 The four PNGs in `screenshots/` are overwritten. Any password works; the demo app does not check it. To watch the browser do the steps, add `"headless": false` to `gushot.json`.
@@ -69,19 +69,19 @@ Aplikasi pesanan fiktif "Kedai Orders" dalam satu file HTML, beserta config GuSh
 Pasang dependensinya sekali, dari folder utama repo:
 
 ```bash
-npm install --omit=dev --prefix skills/guide-screenshots/scripts
+npm install --omit=dev --prefix skills/gushot/scripts
 ```
 
 Lalu dari folder ini:
 
 ```bash
 # macOS / Linux / Git Bash
-DEMO_PASSWORD=demo node ../skills/guide-screenshots/scripts/shot.cjs gushot.json
+DEMO_PASSWORD=demo node ../skills/gushot/scripts/shot.cjs gushot.json
 ```
 
 ```powershell
 # Windows PowerShell
-$env:DEMO_PASSWORD='demo'; node ../skills/guide-screenshots/scripts/shot.cjs gushot.json
+$env:DEMO_PASSWORD='demo'; node ../skills/gushot/scripts/shot.cjs gushot.json
 ```
 
 Keempat PNG di `screenshots/` akan ditimpa. Password apa saja bisa dipakai karena aplikasi demo tidak memeriksanya. Untuk melihat browser menjalankan langkah-langkahnya, tambahkan `"headless": false` di `gushot.json`.

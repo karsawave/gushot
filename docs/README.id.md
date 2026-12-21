@@ -15,21 +15,21 @@ Tutorial, diurutkan sesuai kebutuhan yang biasanya muncul. Setiap folder berisi 
 | [6. Merekam alur sebagai video](video/record-a-flow.id.md) | rekam langkah sebagai GIF/MP4 dengan blur tetap aktif, dan lewati login di run berikutnya |
 | [7. Menyimpan teks panduan bersama screenshot](guide-text/guide-text.id.md) | keterangan dan teks langkah di config, kerangka Markdown dengan `--md`, nama contoh dengan `replaceText` |
 
-Semua kunci dan langkah ada di [REFERENCE.md](../skills/guide-screenshots/references/REFERENCE.md) (bahasa Inggris). Kunci bahasa Indonesia: [aliases-id.md](../skills/guide-screenshots/references/aliases-id.md).
+Semua kunci dan langkah ada di [REFERENCE.md](../skills/gushot/references/REFERENCE.md) (bahasa Inggris). Kunci bahasa Indonesia: [aliases-id.md](../skills/gushot/references/aliases-id.md).
 
 ## Menjalankan contoh
 
 Pasang dependensinya sekali, dari folder utama repo:
 
 ```bash
-npm install --omit=dev --prefix skills/guide-screenshots/scripts
+npm install --omit=dev --prefix skills/gushot/scripts
 ```
 
 Lalu jalankan config sebuah tutorial dari foldernya, misalnya:
 
 ```bash
 cd docs/login
-APP_PASSWORD=demo node ../../skills/guide-screenshots/scripts/shot.cjs example.json
+APP_PASSWORD=demo node ../../skills/gushot/scripts/shot.cjs example.json
 ```
 
 Di Windows PowerShell, isi variabelnya dulu dengan `$env:APP_PASSWORD='demo'`. Contoh yang tidak login tidak butuh variabel apa pun. Tambahkan `"lang": "id"` di config (atau env `GUSHOT_LANG=id`) supaya pesan terminal berbahasa Indonesia.

@@ -40,7 +40,7 @@ Install [ffmpeg](https://ffmpeg.org/download.html) and check it works: `ffmpeg -
 
 ```bash
 cd docs/video
-APP_PASSWORD=demo node ../../skills/guide-screenshots/scripts/shot.cjs example.json
+APP_PASSWORD=demo node ../../skills/gushot/scripts/shot.cjs example.json
 ```
 
 ```

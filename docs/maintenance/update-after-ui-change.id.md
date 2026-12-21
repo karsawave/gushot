@@ -24,7 +24,7 @@ flowchart TD
 
 ```bash
 cd docs/annotations
-APP_PASSWORD=demo node ../../skills/guide-screenshots/scripts/shot.cjs example.json --check
+APP_PASSWORD=demo node ../../skills/gushot/scripts/shot.cjs example.json --check
 ```
 
 ```
@@ -46,7 +46,7 @@ FAIL  03_numbered_form - element .modal not found
 Untuk melihat perubahan nyata, buka [../../demo/app.html](../../demo/app.html) di editor dan ganti judul `Recent orders` menjadi `Latest orders`. Lalu potret:
 
 ```bash
-APP_PASSWORD=demo node ../../skills/guide-screenshots/scripts/shot.cjs example.json
+APP_PASSWORD=demo node ../../skills/gushot/scripts/shot.cjs example.json
 ```
 
 ```
@@ -67,8 +67,8 @@ Setelah selesai, batalkan perubahannya (`git checkout demo/app.html`) lalu jalan
 Filter hanya menjalankan shot yang namanya mengandung teks tersebut:
 
 ```bash
-APP_PASSWORD=demo node ../../skills/guide-screenshots/scripts/shot.cjs example.json 03          # hanya 03_numbered_form
-APP_PASSWORD=demo node ../../skills/guide-screenshots/scripts/shot.cjs example.json button hide  # 01 dan 02
+APP_PASSWORD=demo node ../../skills/gushot/scripts/shot.cjs example.json 03          # hanya 03_numbered_form
+APP_PASSWORD=demo node ../../skills/gushot/scripts/shot.cjs example.json button hide  # 01 dan 02
 ```
 
 ## Apa yang berubah, dan apa yang tersisa
@@ -88,8 +88,8 @@ Jalankan `--check` setiap push, supaya tombol yang namanya berubah membuat build
 ```yaml
 - run: npm ci && npm run seed && npm start &
 - run: npx wait-on http://localhost:3000
-- run: npm install --omit=dev --prefix path/to/guide-screenshots/scripts
-- run: node path/to/guide-screenshots/scripts/shot.cjs docs/screenshots.json --check --guide docs/guide.md
+- run: npm install --omit=dev --prefix path/to/gushot/scripts
+- run: node path/to/gushot/scripts/shot.cjs docs/screenshots.json --check --guide docs/guide.md
   env:
     APP_PASSWORD: ${{ secrets.DOCS_DEMO_PASSWORD }}
 ```

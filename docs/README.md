@@ -15,21 +15,21 @@ Tutorials, in the order you will probably need them. Each folder has the tutoria
 | [6. Recording a flow as a video](video/record-a-flow.md) | record steps as GIF/MP4 with blur kept on, and skip the login on later runs |
 | [7. Keeping the guide text with the screenshots](guide-text/guide-text.md) | captions and step text in the config, a Markdown skeleton with `--md`, sample names with `replaceText` |
 
-Every key and step is listed in [REFERENCE.md](../skills/guide-screenshots/references/REFERENCE.md).
+Every key and step is listed in [REFERENCE.md](../skills/gushot/references/REFERENCE.md).
 
 ## Running the examples
 
 Install the dependency once, from the repo root:
 
 ```bash
-npm install --omit=dev --prefix skills/guide-screenshots/scripts
+npm install --omit=dev --prefix skills/gushot/scripts
 ```
 
 Then run a tutorial's config from its folder, for example:
 
 ```bash
 cd docs/login
-APP_PASSWORD=demo node ../../skills/guide-screenshots/scripts/shot.cjs example.json
+APP_PASSWORD=demo node ../../skills/gushot/scripts/shot.cjs example.json
 ```
 
 On Windows PowerShell, set the variable with `$env:APP_PASSWORD='demo'` first. The examples that do not log in need no variable.

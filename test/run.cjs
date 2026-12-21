@@ -7,14 +7,14 @@ const fs = require('fs');
 const path = require('path');
 
 const shot = (...args) => {
-  const r = spawnSync(process.execPath, [path.join(__dirname, '../skills/guide-screenshots/scripts/shot.cjs'), ...args], {
+  const r = spawnSync(process.execPath, [path.join(__dirname, '../skills/gushot/scripts/shot.cjs'), ...args], {
     cwd: __dirname, encoding: 'utf8', env: { ...process.env, TEST_PASSWORD: 'x' },
   });
   return { status: r.status, out: r.stdout + r.stderr };
 };
 // Async variant, for when this process must keep serving HTTP while the shot runs.
 const shotAsync = (env, ...args) => new Promise((resolve) => {
-  const c = spawn(process.execPath, [path.join(__dirname, '../skills/guide-screenshots/scripts/shot.cjs'), ...args], {
+  const c = spawn(process.execPath, [path.join(__dirname, '../skills/gushot/scripts/shot.cjs'), ...args], {
     cwd: __dirname, env: { ...process.env, ...env },
   });
   let out = '';
@@ -49,7 +49,7 @@ const pngWidth = (f) => png(f).readUInt32BE(16);
 const pngHeight = (f) => png(f).readUInt32BE(20);
 // Count pure highlight-red pixels in a PNG (a blurred box would have almost none).
 async function redPixels(f) {
-  const puppeteer = require('../skills/guide-screenshots/scripts/node_modules/puppeteer-core');
+  const puppeteer = require('../skills/gushot/scripts/node_modules/puppeteer-core');
   const chrome = [process.env.CHROME_PATH, ...[process.env.PROGRAMFILES, process.env['PROGRAMFILES(X86)'], process.env.LOCALAPPDATA]
     .filter(Boolean).map((d) => path.join(d, 'Google/Chrome/Application/chrome.exe')),
   '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/usr/bin/google-chrome', '/usr/bin/chromium']
@@ -149,7 +149,7 @@ const cases = [
   ['changed shot keeps the previous image in .gushot/prev', () => {
     const prev = path.join(__dirname, '.gushot', 'prev', 'p01_login.png');
     fs.rmSync(prev, { force: true });
-    const run = (t) => spawnSync(process.execPath, [path.join(__dirname, '../skills/guide-screenshots/scripts/shot.cjs'), 'config.prev.json'], {
+    const run = (t) => spawnSync(process.execPath, [path.join(__dirname, '../skills/gushot/scripts/shot.cjs'), 'config.prev.json'], {
       cwd: __dirname, encoding: 'utf8', env: { ...process.env, PREV_TEXT: t },
     }).stdout;
     run('Before');
@@ -186,7 +186,7 @@ const cases = [
   ['guide: front matter, revision row, reminder to raise the version', () => {
     const md = path.join(__dirname, 'output', 'guide-version.md');
     for (const f of [path.join(__dirname, '.gushot', 'guide.json'), path.join(__dirname, 'output', 'g01_login.png')]) fs.rmSync(f, { force: true });
-    const run = (v, t) => spawnSync(process.execPath, [path.join(__dirname, '../skills/guide-screenshots/scripts/shot.cjs'), 'config.guide.json', '--md', 'output/guide-version.md'], {
+    const run = (v, t) => spawnSync(process.execPath, [path.join(__dirname, '../skills/gushot/scripts/shot.cjs'), 'config.guide.json', '--md', 'output/guide-version.md'], {
       cwd: __dirname, encoding: 'utf8', env: { ...process.env, GUIDE_VERSION: v, PREV_TEXT: t },
     }).stdout;
     const day = new Date().toLocaleDateString('sv');
@@ -253,7 +253,7 @@ const cases = [
       .filter((d) => fs.existsSync(path.join(__dirname, '../docs', d, 'example.json'))).map((d) => `docs/${d}`);
     const bad = [...docs, 'demo'].map((dir) => {
       const cfg = dir === 'demo' ? 'gushot.json' : 'example.json';
-      const r = spawnSync(process.execPath, [path.join(__dirname, '../skills/guide-screenshots/scripts/shot.cjs'), cfg, '--check'], {
+      const r = spawnSync(process.execPath, [path.join(__dirname, '../skills/gushot/scripts/shot.cjs'), cfg, '--check'], {
         cwd: path.join(__dirname, '..', dir), encoding: 'utf8', env: { ...process.env, APP_PASSWORD: 'x', DEMO_PASSWORD: 'x' },
       });
       return r.status === 0 && !/WARN|PERINGATAN/.test(r.stdout + r.stderr) ? '' : `${dir}:\n${r.stdout}${r.stderr}`;

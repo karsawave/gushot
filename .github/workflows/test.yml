@@ -12,5 +12,5 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - run: npm ci --omit=dev --prefix skills/guide-screenshots/scripts
+      - run: npm ci --omit=dev --prefix skills/gushot/scripts
       - run: node test/run.cjs

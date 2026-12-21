@@ -42,7 +42,7 @@ flowchart TD
 
 ```bash
 cd docs/annotations
-APP_PASSWORD=demo node ../../skills/guide-screenshots/scripts/shot.cjs example.json
+APP_PASSWORD=demo node ../../skills/gushot/scripts/shot.cjs example.json
 ```
 
 ## One red box, with a note

@@ -40,7 +40,7 @@ Pasang [ffmpeg](https://ffmpeg.org/download.html) dan cek bisa jalan: `ffmpeg -v
 
 ```bash
 cd docs/video
-APP_PASSWORD=demo node ../../skills/guide-screenshots/scripts/shot.cjs example.json
+APP_PASSWORD=demo node ../../skills/gushot/scripts/shot.cjs example.json
 ```
 
 ```

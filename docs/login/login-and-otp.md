@@ -67,10 +67,10 @@ What each part does:
 
 ```bash
 cd docs/login
-APP_PASSWORD=demo node ../../skills/guide-screenshots/scripts/shot.cjs example.json
+APP_PASSWORD=demo node ../../skills/gushot/scripts/shot.cjs example.json
 ```
 
-PowerShell: `$env:APP_PASSWORD='demo'; node ../../skills/guide-screenshots/scripts/shot.cjs example.json`
+PowerShell: `$env:APP_PASSWORD='demo'; node ../../skills/gushot/scripts/shot.cjs example.json`
 
 ## Result
 

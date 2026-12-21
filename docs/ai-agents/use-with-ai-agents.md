@@ -8,7 +8,7 @@ GuShot ships as an Agent Skill. With it installed, you ask an AI coding agent fo
 
 ```mermaid
 flowchart TD
-    A["You: 'Make screenshots of login and<br/>the order list for the user guide'"] --> B[Agent loads the guide-screenshots skill]
+    A["You: 'Make screenshots of login and<br/>the order list for the user guide'"] --> B[Agent loads the gushot skill]
     B --> C{Config already in the project?}
     C -- yes --> D[Add or edit shots in it]
     C -- no --> E[Copy the example config into docs/]
@@ -42,19 +42,19 @@ Copy the skill folder into `~/.agents/skills/`, which all four read:
 ```bash
 git clone https://github.com/rombyar/gushot.git
 mkdir -p ~/.agents/skills
-cp -r gushot/skills/guide-screenshots ~/.agents/skills/
+cp -r gushot/skills/gushot ~/.agents/skills/
 ```
 
 ```powershell
 git clone https://github.com/rombyar/gushot.git
 New-Item -ItemType Directory -Force "$HOME\.agents\skills" | Out-Null
-Copy-Item -Recurse gushot\skills\guide-screenshots "$HOME\.agents\skills\"
+Copy-Item -Recurse gushot\skills\gushot "$HOME\.agents\skills\"
 ```
 
 Gemini CLI can also install it directly:
 
 ```bash
-gemini skills install https://github.com/rombyar/gushot.git --path skills/guide-screenshots
+gemini skills install https://github.com/rombyar/gushot.git --path skills/gushot
 ```
 
 The [main README](../../README.md#using-it-with-an-ai-agent) lists the folder each agent reads and how to call the skill.
@@ -68,7 +68,7 @@ An installed copy keeps its version until you update it: see [Updating](../../RE
 Not sure what to ask? Copy this, change the lines to fit your app, and send it:
 
 ```
-Use guide-screenshots to make a user guide for my app.
+Use gushot to make a user guide for my app.
 
 - App URL: http://localhost:3000
 - Login: user admin@example.com, password in the env var APP_PASSWORD
@@ -90,21 +90,21 @@ Open your app's project in the agent and ask:
 
 | You want | Ask |
 |---|---|
-| A first set of screenshots | "Use guide-screenshots to capture the login page, the dashboard, and the new order form for the user guide in docs/guide.md." |
+| A first set of screenshots | "Use gushot to capture the login page, the dashboard, and the new order form for the user guide in docs/guide.md." |
 | One step explained with numbers | "Screenshot the new order modal with the customer, item, quantity, and save button numbered 1 to 4." |
 | A phone version | "Add phone-size versions of the dashboard and order list." |
 | An update after a redesign | "The header changed. Check which guide screenshots are broken or changed and update them." |
 | The guide text too | "Write the order chapter of docs/guide.md with screenshots. Follow docs/guide-style.md." |
 | Indonesian | "Buatkan screenshot halaman login dan dasbor untuk buku panduan, nama file pakai bahasa Indonesia." |
 
-In Claude Code you can also start with the command: `/guide-screenshots capture the login page and the dashboard`.
+In Claude Code you can also start with the command: `/gushot capture the login page and the dashboard`.
 
 ## What to check afterwards
 
 - The agent reports how many shots succeeded and which files it wrote.
 - It tells you if it changed environment files such as `.env` (for example to send mail to a log), and restores them.
 - Open a few images yourself: logged in, styled, personal data blurred.
-- If it wrote guide text: step numbers match the markers, and quoted button names match the screen. It follows [writing.md](../../skills/guide-screenshots/references/writing.md) and your style file if the project has one.
+- If it wrote guide text: step numbers match the markers, and quoted button names match the screen. It follows [writing.md](../../skills/gushot/references/writing.md) and your style file if the project has one.
 
 ## Where it cannot work
 

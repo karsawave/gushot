@@ -20,7 +20,7 @@ flowchart LR
 Dari folder utama repo:
 
 ```bash
-npm install --omit=dev --prefix skills/guide-screenshots/scripts
+npm install --omit=dev --prefix skills/gushot/scripts
 ```
 
 Perintah ini memasang `puppeteer-core`, yang menjalankan browser yang sudah Anda punya. Tidak ada browser baru yang diunduh.
@@ -49,13 +49,13 @@ Config adalah file JSON. Yang ini adalah [example.json](example.json) di folder 
 | `url` | halamannya. Di sini file lokal; untuk aplikasi sungguhan pakai `"base": "http://localhost:3000"` di atas dan `"url": "/login"` |
 | `viewport` di dalam shot | ukuran lain khusus shot itu |
 
-Kunci juga bisa ditulis dalam bahasa Indonesia (`keluar`, `nama`, ...), lihat [aliases-id.md](../../skills/guide-screenshots/references/aliases-id.md).
+Kunci juga bisa ditulis dalam bahasa Indonesia (`keluar`, `nama`, ...), lihat [aliases-id.md](../../skills/gushot/references/aliases-id.md).
 
 ## Langkah 3: jalankan
 
 ```bash
 cd docs/getting-started
-node ../../skills/guide-screenshots/scripts/shot.cjs example.json
+node ../../skills/gushot/scripts/shot.cjs example.json
 ```
 
 ```

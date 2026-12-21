@@ -8,7 +8,7 @@ GuShot juga sebuah Agent Skill. Setelah dipasang, Anda cukup meminta screenshot 
 
 ```mermaid
 flowchart TD
-    A["Anda: 'Buatkan screenshot halaman login dan<br/>daftar pesanan untuk buku panduan'"] --> B[Agen memuat skill guide-screenshots]
+    A["Anda: 'Buatkan screenshot halaman login dan<br/>daftar pesanan untuk buku panduan'"] --> B[Agen memuat skill gushot]
     B --> C{Sudah ada config di proyek?}
     C -- ya --> D[Tambah atau ubah shot di config itu]
     C -- tidak --> E[Salin contoh config ke docs/]
@@ -42,19 +42,19 @@ Salin folder skill ke `~/.agents/skills/`, yang dibaca oleh keempatnya:
 ```bash
 git clone https://github.com/rombyar/gushot.git
 mkdir -p ~/.agents/skills
-cp -r gushot/skills/guide-screenshots ~/.agents/skills/
+cp -r gushot/skills/gushot ~/.agents/skills/
 ```
 
 ```powershell
 git clone https://github.com/rombyar/gushot.git
 New-Item -ItemType Directory -Force "$HOME\.agents\skills" | Out-Null
-Copy-Item -Recurse gushot\skills\guide-screenshots "$HOME\.agents\skills\"
+Copy-Item -Recurse gushot\skills\gushot "$HOME\.agents\skills\"
 ```
 
 Gemini CLI juga bisa memasangnya langsung:
 
 ```bash
-gemini skills install https://github.com/rombyar/gushot.git --path skills/guide-screenshots
+gemini skills install https://github.com/rombyar/gushot.git --path skills/gushot
 ```
 
 [README utama](../../README.id.md#dipakai-lewat-agen-ai) mencantumkan folder yang dibaca setiap agen dan cara memanggil skill-nya.
@@ -68,7 +68,7 @@ Salinan yang terpasang tetap di versinya sampai Anda memperbaruinya: lihat [Memp
 Bingung mau minta apa? Salin ini, sesuaikan isinya dengan aplikasi Anda, lalu kirim:
 
 ```
-Pakai guide-screenshots untuk membuat buku panduan aplikasi saya.
+Pakai gushot untuk membuat buku panduan aplikasi saya.
 
 - URL aplikasi: http://localhost:3000
 - Login: user admin@example.com, password di env var APP_PASSWORD
@@ -91,20 +91,20 @@ Buka proyek aplikasi Anda di agen, lalu minta:
 
 | Yang Anda mau | Permintaan |
 |---|---|
-| Screenshot pertama | "Pakai guide-screenshots untuk memotret halaman login, dasbor, dan form pesanan baru untuk buku panduan di docs/panduan.md." |
+| Screenshot pertama | "Pakai gushot untuk memotret halaman login, dasbor, dan form pesanan baru untuk buku panduan di docs/panduan.md." |
 | Satu langkah dijelaskan dengan nomor | "Screenshot modal pesanan baru dengan kolom pelanggan, menu, jumlah, dan tombol simpan diberi nomor 1 sampai 4." |
 | Versi HP | "Tambahkan versi ukuran HP untuk dasbor dan daftar pesanan." |
 | Pembaruan setelah desain berubah | "Header-nya berubah. Cek screenshot panduan mana yang rusak atau berubah, lalu perbarui." |
 | Sekalian teks panduannya | "Tulis bab pesanan di docs/panduan.md beserta screenshot-nya. Ikuti docs/gaya-panduan.md." |
 | Nama file bahasa Indonesia | "Buatkan screenshot halaman login dan dasbor untuk buku panduan, nama file pakai bahasa Indonesia." |
 
-Di Claude Code Anda juga bisa memulai dengan perintah: `/guide-screenshots buatkan screenshot halaman login dan dasbor`.
+Di Claude Code Anda juga bisa memulai dengan perintah: `/gushot buatkan screenshot halaman login dan dasbor`.
 
 ## Yang perlu dicek setelahnya
 
 - Agen melaporkan berapa shot yang berhasil dan file apa saja yang ditulis.
 - Agen memberi tahu kalau mengubah file environment seperti `.env` (misalnya supaya email masuk ke log), lalu mengembalikannya.
-- Kalau agen juga menulis teks panduan: nomor langkah cocok dengan penanda, dan nama tombol yang dikutip sama dengan di layar. Agen mengikuti [writing.md](../../skills/guide-screenshots/references/writing.md) dan file gaya proyek Anda, kalau ada.
+- Kalau agen juga menulis teks panduan: nomor langkah cocok dengan penanda, dan nama tombol yang dikutip sama dengan di layar. Agen mengikuti [writing.md](../../skills/gushot/references/writing.md) dan file gaya proyek Anda, kalau ada.
 - Buka beberapa gambar sendiri: sudah login, tampilan rapi, data pribadi ter-blur.
 
 ## Kapan tidak bisa dipakai

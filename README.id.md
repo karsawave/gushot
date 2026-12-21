@@ -57,8 +57,8 @@ Ambil kodenya lalu pasang satu dependensinya (`puppeteer-core`, yang menjalankan
 ```bash
 git clone https://github.com/karsawave/gushot.git
 cd gushot
-npm install --omit=dev --prefix skills/guide-screenshots/scripts
-npm install -g ./skills/guide-screenshots/scripts
+npm install --omit=dev --prefix skills/gushot/scripts
+npm install -g ./skills/gushot/scripts
 ```
 
 Coba dengan aplikasi demo yang ada di repo:
@@ -147,9 +147,9 @@ Selector memakai selector CSS biasa. Path di dalam config, seperti `out` dan `ot
 
 **Rahasia:** jangan tulis password di config. `{{APP_PASSWORD}}` diganti dengan isi variabel environment `APP_PASSWORD` saat config dibaca.
 
-Semua kunci dan langkah, termasuk `select`, `press`, `scrollTo`, `hide`, `theme`, dan menjalankan perintah shell sebelum memotret: [REFERENCE.md](skills/guide-screenshots/references/REFERENCE.md) (bahasa Inggris). Contoh lengkap dengan OTP: [config.example.json](skills/guide-screenshots/assets/config.example.json).
+Semua kunci dan langkah, termasuk `select`, `press`, `scrollTo`, `hide`, `theme`, dan menjalankan perintah shell sebelum memotret: [REFERENCE.md](skills/gushot/references/REFERENCE.md) (bahasa Inggris). Contoh lengkap dengan OTP: [config.example.json](skills/gushot/assets/config.example.json).
 
-Kunci config juga bisa ditulis dalam bahasa Indonesia (`buka`, `klik`, `sorot`, ...): [daftar alias](skills/guide-screenshots/references/aliases-id.md). Tambahkan `"lang": "id"` (atau env `GUSHOT_LANG=id`) supaya pesan terminal berbahasa Indonesia.
+Kunci config juga bisa ditulis dalam bahasa Indonesia (`buka`, `klik`, `sorot`, ...): [daftar alias](skills/gushot/references/aliases-id.md). Tambahkan `"lang": "id"` (atau env `GUSHOT_LANG=id`) supaya pesan terminal berbahasa Indonesia.
 
 ## Menjalankan
 
@@ -175,12 +175,12 @@ gushot --check --guide panduan.md  # cek gambar dan keterangan panduan terhadap 
 
 ## Dipakai lewat agen AI
 
-GuShot juga sebuah [Agent Skill](https://agentskills.io). Setelah dipasang, cukup minta ke agen dengan bahasa biasa ("buatkan screenshot halaman login dan dasbor untuk buku panduan"). Agen akan membaca kode aplikasi Anda untuk memahami alur login, menulis config, menjalankannya, lalu memeriksa gambarnya. Kalau agen juga menulis teks panduannya, agen mengikuti [writing.md](skills/guide-screenshots/references/writing.md) dan file gaya milik proyek Anda, kalau ada.
+GuShot juga sebuah [Agent Skill](https://agentskills.io). Setelah dipasang, cukup minta ke agen dengan bahasa biasa ("buatkan screenshot halaman login dan dasbor untuk buku panduan"). Agen akan membaca kode aplikasi Anda untuk memahami alur login, menulis config, menjalankannya, lalu memeriksa gambarnya. Kalau agen juga menulis teks panduannya, agen mengikuti [writing.md](skills/gushot/references/writing.md) dan file gaya milik proyek Anda, kalau ada.
 
 Untuk juklak pertama, salin prompt ini, isi bagian `[...]`, lalu kirim ke agen. Hapus baris yang tidak perlu.
 
 ```
-Pakai GuShot (skill guide-screenshots) untuk membuat buku panduan aplikasi [NAMA APLIKASI].
+Pakai GuShot (skill gushot) untuk membuat buku panduan aplikasi [NAMA APLIKASI].
 
 - URL aplikasi: [URL, misal http://localhost:3000]
 - Login: user [USERNAME/EMAIL], password di env var [NAMA_ENV, misal APP_PASSWORD]
@@ -199,7 +199,7 @@ Lihat aplikasinya dulu dan tunjukkan daftar screenshot sebelum mulai mengambil.
 Contoh isian, untuk aplikasi stok barang:
 
 ```
-Pakai GuShot (skill guide-screenshots) untuk membuat buku panduan aplikasi StockPro.
+Pakai GuShot (skill gushot) untuk membuat buku panduan aplikasi StockPro.
 
 - URL aplikasi: http://localhost:8000
 - Login: user admin@stockpro.test, password di env var APP_PASSWORD
@@ -229,39 +229,39 @@ Pasang sebagai plugin:
 /plugin install gushot@gushot
 ```
 
-Lalu di proyek Anda: `/guide-screenshots buatkan screenshot halaman login dan dasbor`.
+Lalu di proyek Anda: `/gushot buatkan screenshot halaman login dan dasbor`.
 
 ### Codex, GitHub Copilot, Cursor, Gemini CLI, dan lainnya
 
-Sebagian besar agen membaca skill dari folder `skills`. Salin folder `guide-screenshots` ke sana:
+Sebagian besar agen membaca skill dari folder `skills`. Salin folder `gushot` ke sana:
 
 ```bash
 git clone https://github.com/karsawave/gushot.git
 mkdir -p ~/.agents/skills
-cp -r gushot/skills/guide-screenshots ~/.agents/skills/
+cp -r gushot/skills/gushot ~/.agents/skills/
 ```
 
 ```powershell
 # Windows PowerShell
 git clone https://github.com/karsawave/gushot.git
 New-Item -ItemType Directory -Force "$HOME\.agents\skills" | Out-Null
-Copy-Item -Recurse gushot\skills\guide-screenshots "$HOME\.agents\skills\"
+Copy-Item -Recurse gushot\skills\gushot "$HOME\.agents\skills\"
 ```
 
 Dengan `~/.agents/skills/`, skill bisa dipakai di semua proyek Anda. Kalau ingin dibagikan ke tim, salin ke `.agents/skills/` di dalam proyek lalu commit.
 
 | Agen | Folder yang dibaca (pribadi / proyek) | Cara memanggil skill |
 |---|---|---|
-| [Codex](https://learn.chatgpt.com/docs/build-skills) (CLI, IDE) | `~/.agents/skills/` / `.agents/skills/` | ketik `$guide-screenshots`, atau langsung jelaskan tugasnya |
-| [GitHub Copilot](https://code.visualstudio.com/docs/copilot/customization/agent-skills) (agent mode VS Code) | `~/.agents/skills/`, `~/.copilot/skills/` / `.agents/skills/`, `.github/skills/` | ketik `/guide-screenshots` di chat |
-| [Cursor](https://cursor.com/docs/context/skills) | `~/.agents/skills/`, `~/.cursor/skills/` / `.agents/skills/`, `.cursor/skills/` | ketik `/guide-screenshots` di Agent chat |
+| [Codex](https://learn.chatgpt.com/docs/build-skills) (CLI, IDE) | `~/.agents/skills/` / `.agents/skills/` | ketik `$gushot`, atau langsung jelaskan tugasnya |
+| [GitHub Copilot](https://code.visualstudio.com/docs/copilot/customization/agent-skills) (agent mode VS Code) | `~/.agents/skills/`, `~/.copilot/skills/` / `.agents/skills/`, `.github/skills/` | ketik `/gushot` di chat |
+| [Cursor](https://cursor.com/docs/context/skills) | `~/.agents/skills/`, `~/.cursor/skills/` / `.agents/skills/`, `.cursor/skills/` | ketik `/gushot` di Agent chat |
 | [Gemini CLI](https://geminicli.com/docs/cli/skills/) | `~/.agents/skills/`, `~/.gemini/skills/` / `.agents/skills/`, `.gemini/skills/` | jelaskan tugasnya; Gemini akan minta izin mengaktifkan skill |
-| Claude Code tanpa plugin | `~/.claude/skills/` / `.claude/skills/` | ketik `/guide-screenshots` |
+| Claude Code tanpa plugin | `~/.claude/skills/` / `.claude/skills/` | ketik `/gushot` |
 
 Gemini CLI juga bisa memasangnya langsung dari GitHub:
 
 ```bash
-gemini skills install https://github.com/rombyar/gushot.git --path skills/guide-screenshots
+gemini skills install https://github.com/rombyar/gushot.git --path skills/gushot
 ```
 
 Untuk agen lain, lihat [daftar agen yang mendukung skill](https://agentskills.io) dan dokumentasinya untuk nama foldernya. Folder skill sudah berisi semua yang dibutuhkan; saat pertama dipakai, agen akan memasang satu dependensinya di dalam folder itu.
@@ -271,7 +271,7 @@ Untuk agen lain, lihat [daftar agen yang mendukung skill](https://agentskills.io
 Salinan yang sudah terpasang tidak memperbarui dirinya sendiri, jadi agent bisa terus memakai skill lama tanpa aturan yang lebih baru. Versi yang dipakai tertulis di `version` di bagian atas `SKILL.md` skill; bandingkan dengan [Releases](https://github.com/rombyar/gushot/releases).
 
 - Plugin Claude Code: `/plugin marketplace update gushot`, lalu perbarui GuShot dari `/plugin` (atau uninstall lalu install lagi), dan mulai sesi baru.
-- Folder skill yang disalin: `git pull` di clone Anda, salin ulang `skills/guide-screenshots` menimpa folder lama, lalu jalankan baris `npm install` dari Mulai cepat di dalamnya.
+- Folder skill yang disalin: `git pull` di clone Anda, salin ulang `skills/gushot` menimpa folder lama, lalu jalankan baris `npm install` dari Mulai cepat di dalamnya.
 
 ## Masalah umum
 
@@ -289,7 +289,7 @@ Pakai data contoh dari seeder, bukan data pelanggan asli. Data pribadi tetap di-
 ## Berkontribusi
 
 ```
-skills/guide-screenshots/   skill-nya: SKILL.md, scripts/shot.cjs, referensi, contoh config
+skills/gushot/   skill-nya: SKILL.md, scripts/shot.cjs, referensi, contoh config
 demo/                       aplikasi demo, config-nya, serta screenshot dan video hasilnya
 docs/                       tutorial, masing-masing dengan contoh config yang bisa dijalankan
 test/                       uji mandiri (tidak butuh server)
@@ -303,7 +303,7 @@ Jalankan uji mandiri sebelum mengirim perubahan:
 node test/run.cjs
 ```
 
-Uji ini menjalankan config uji terhadap halaman lokal lalu memeriksa hasilnya: kunci Inggris dan Indonesia (masing-masing sengaja berisi satu shot yang gagal dan satu kunci yang salah ketik), sorotan bernomor dan keterangan, `scale`, `padding`, `--check`, laporan new/changed/unchanged, `keepLogin`, `replaceText` dan kerangka `--md`, `video` (bagian rekaman dilewati kalau ffmpeg tidak terpasang), serta `--check` untuk semua contoh di `docs/` dan `demo/`. CI menjalankan uji yang sama di Ubuntu, Windows, dan macOS setiap push dan pull request; perubahan ke `main` harus lulus uji ini. Aturan pengembangan: kunci config berbahasa Inggris, dengan alias Indonesia di map `ALIAS` dan di [aliases-id.md](skills/guide-screenshots/references/aliases-id.md); pesan terminal ada di `MSG.en` dan `MSG.id`; setiap halaman dokumentasi berpasangan `nama.md` dan `nama.id.md`; perubahan yang terlihat pengguna dicatat di bagian `## Unreleased` di [CHANGELOG.md](CHANGELOG.md). Laporan bug dan ide fitur lewat [issues](https://github.com/rombyar/gushot/issues/new/choose).
+Uji ini menjalankan config uji terhadap halaman lokal lalu memeriksa hasilnya: kunci Inggris dan Indonesia (masing-masing sengaja berisi satu shot yang gagal dan satu kunci yang salah ketik), sorotan bernomor dan keterangan, `scale`, `padding`, `--check`, laporan new/changed/unchanged, `keepLogin`, `replaceText` dan kerangka `--md`, `video` (bagian rekaman dilewati kalau ffmpeg tidak terpasang), serta `--check` untuk semua contoh di `docs/` dan `demo/`. CI menjalankan uji yang sama di Ubuntu, Windows, dan macOS setiap push dan pull request; perubahan ke `main` harus lulus uji ini. Aturan pengembangan: kunci config berbahasa Inggris, dengan alias Indonesia di map `ALIAS` dan di [aliases-id.md](skills/gushot/references/aliases-id.md); pesan terminal ada di `MSG.en` dan `MSG.id`; setiap halaman dokumentasi berpasangan `nama.md` dan `nama.id.md`; perubahan yang terlihat pengguna dicatat di bagian `## Unreleased` di [CHANGELOG.md](CHANGELOG.md). Laporan bug dan ide fitur lewat [issues](https://github.com/rombyar/gushot/issues/new/choose).
 
 ## Lisensi
 

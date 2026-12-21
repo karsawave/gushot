@@ -31,7 +31,7 @@ GuShot tidak menulis panduan Anda, tetapi bisa menyimpan bagian teks yang meleka
 
 ```bash
 cd docs/guide-text
-APP_PASSWORD=demo node ../../skills/guide-screenshots/scripts/shot.cjs example.json --md guide-skeleton.md
+APP_PASSWORD=demo node ../../skills/gushot/scripts/shot.cjs example.json --md guide-skeleton.md
 ```
 
 [guide-skeleton.md](guide-skeleton.md) berisi satu bagian per shot:
@@ -91,9 +91,9 @@ Pakai `date` dari front matter, bukan tanggal saat PDF dibuat, supaya build ulan
 Chrome tidak bisa mengisi nomor halaman di daftar isi sendiri. Kalau panduan diubah ke HTML (skrip sendiri, atau `pandoc panduan.md -s --toc -o panduan.html`), GuShot mencetaknya dan mengisi nomornya:
 
 ```bash
-node ../../skills/guide-screenshots/scripts/shot.cjs --pdf panduan.html panduan.pdf
+node ../../skills/gushot/scripts/shot.cjs --pdf panduan.html panduan.pdf
 ```
 
 Setiap tautan ke `#id` di dalam elemen ber-class `toc` (atau `id="TOC"` buatan Pandoc) mendapat nomor halaman di kanan (`<span class="toc-page">`, gayanya bisa diatur dengan CSS sendiri). Tautan yang tujuannya tidak ada memunculkan baris `TOC`. Tanpa aturan `@page` di CSS, PDF berukuran A4 dengan "halaman / jumlah" di footer; dengan `@page`, pengaturan halaman Anda yang dipakai.
 
-Cara menyusun teksnya sendiri (jenis subbab, satu skenario utama, kapan penanda wajib) ada di [writing.md](../../skills/guide-screenshots/references/writing.md).
+Cara menyusun teksnya sendiri (jenis subbab, satu skenario utama, kapan penanda wajib) ada di [writing.md](../../skills/gushot/references/writing.md).

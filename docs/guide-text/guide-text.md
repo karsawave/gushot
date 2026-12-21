@@ -31,7 +31,7 @@ GuShot does not write your guide, but it can keep the parts of the text that bel
 
 ```bash
 cd docs/guide-text
-APP_PASSWORD=demo node ../../skills/guide-screenshots/scripts/shot.cjs example.json --md guide-skeleton.md
+APP_PASSWORD=demo node ../../skills/gushot/scripts/shot.cjs example.json --md guide-skeleton.md
 ```
 
 [guide-skeleton.md](guide-skeleton.md) gets one section per shot:
@@ -91,9 +91,9 @@ Use `date` from the front matter rather than the day the PDF is built, so a rebu
 Chrome cannot fill page numbers into a table of contents by itself. If you turn the guide into HTML (your own script, or `pandoc guide.md -s --toc -o guide.html`), GuShot prints it and fills them in:
 
 ```bash
-node ../../skills/guide-screenshots/scripts/shot.cjs --pdf guide.html guide.pdf
+node ../../skills/gushot/scripts/shot.cjs --pdf guide.html guide.pdf
 ```
 
 Every link to `#id` inside an element with class `toc` (or Pandoc's `id="TOC"`) gets its page number on the right (`<span class="toc-page">`, style it with your own CSS). A link whose target does not exist prints a `TOC` line. Without `@page` rules in your CSS the PDF is A4 with "page / pages" in the footer; with them, your page setup is used.
 
-How to structure the text itself (kinds of subsection, one main scenario, when markers are required) is in [writing.md](../../skills/guide-screenshots/references/writing.md).
+How to structure the text itself (kinds of subsection, one main scenario, when markers are required) is in [writing.md](../../skills/gushot/references/writing.md).

@@ -24,7 +24,7 @@ flowchart TD
 
 ```bash
 cd docs/annotations
-APP_PASSWORD=demo node ../../skills/guide-screenshots/scripts/shot.cjs example.json --check
+APP_PASSWORD=demo node ../../skills/gushot/scripts/shot.cjs example.json --check
 ```
 
 ```
@@ -46,7 +46,7 @@ FAIL  03_numbered_form - element .modal not found
 To see a real change, open [../../demo/app.html](../../demo/app.html) in an editor and change the heading `Recent orders` to `Latest orders`. Then capture:
 
 ```bash
-APP_PASSWORD=demo node ../../skills/guide-screenshots/scripts/shot.cjs example.json
+APP_PASSWORD=demo node ../../skills/gushot/scripts/shot.cjs example.json
 ```
 
 ```
@@ -67,8 +67,8 @@ Undo the edit afterwards (`git checkout demo/app.html`) and run again to restore
 A filter runs only shots whose name contains the text:
 
 ```bash
-APP_PASSWORD=demo node ../../skills/guide-screenshots/scripts/shot.cjs example.json 03          # only 03_numbered_form
-APP_PASSWORD=demo node ../../skills/guide-screenshots/scripts/shot.cjs example.json button hide  # 01 and 02
+APP_PASSWORD=demo node ../../skills/gushot/scripts/shot.cjs example.json 03          # only 03_numbered_form
+APP_PASSWORD=demo node ../../skills/gushot/scripts/shot.cjs example.json button hide  # 01 and 02
 ```
 
 ## What changed, and what is left over
@@ -88,8 +88,8 @@ Run `--check` on every push, so a renamed button fails the build instead of sile
 ```yaml
 - run: npm ci && npm run seed && npm start &
 - run: npx wait-on http://localhost:3000
-- run: npm install --omit=dev --prefix path/to/guide-screenshots/scripts
-- run: node path/to/guide-screenshots/scripts/shot.cjs docs/screenshots.json --check --guide docs/guide.md
+- run: npm install --omit=dev --prefix path/to/gushot/scripts
+- run: node path/to/gushot/scripts/shot.cjs docs/screenshots.json --check --guide docs/guide.md
   env:
     APP_PASSWORD: ${{ secrets.DOCS_DEMO_PASSWORD }}
 ```

@@ -20,7 +20,7 @@ flowchart LR
 From the repo root:
 
 ```bash
-npm install --omit=dev --prefix skills/guide-screenshots/scripts
+npm install --omit=dev --prefix skills/gushot/scripts
 ```
 
 This installs `puppeteer-core`, which drives the browser you already have. It does not download another one.
@@ -53,7 +53,7 @@ A config is a JSON file. This one is [example.json](example.json) in this folder
 
 ```bash
 cd docs/getting-started
-node ../../skills/guide-screenshots/scripts/shot.cjs example.json
+node ../../skills/gushot/scripts/shot.cjs example.json
 ```
 
 ```
