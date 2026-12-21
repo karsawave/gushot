@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.10.0 (2026-12-21)
 
 - The skill is renamed from `guide-screenshots` to `gushot` (folder `skills/gushot`). If you copied the skill, remove the old folder and copy `skills/gushot`.
 - Shorter command: `npm install -g ./skills/gushot/scripts` adds `gushot`, and with no config named it uses `gushot.json` in the current folder (`gushot --check`, `gushot 03 login`).
