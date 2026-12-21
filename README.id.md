@@ -55,16 +55,17 @@ GuShot menjalankan Chrome atau Edge, jadi cocok untuk **aplikasi web** yang bisa
 Ambil kodenya lalu pasang satu dependensinya (`puppeteer-core`, yang menjalankan Chrome yang sudah terpasang; tidak mengunduh browser baru):
 
 ```bash
-git clone https://github.com/rombyar/gushot.git
+git clone https://github.com/karsawave/gushot.git
 cd gushot
 npm install --omit=dev --prefix skills/guide-screenshots/scripts
+npm install -g ./skills/guide-screenshots/scripts
 ```
 
 Coba dengan aplikasi demo yang ada di repo:
 
 ```bash
 cd demo
-DEMO_PASSWORD=demo node ../skills/guide-screenshots/scripts/shot.cjs gushot.json
+DEMO_PASSWORD=demo gushot
 ```
 
 ```
@@ -76,7 +77,9 @@ OK    screenshots/04_mobile.png
 Done: 4 OK, 0 failed. Output in /path/to/gushot/demo/screenshots
 ```
 
-Gambarnya ada di `demo/screenshots/`; [demo/README.md](demo/README.md) menjelaskan setiap langkah config tersebut. Di Windows PowerShell, isi variabelnya dulu: `$env:DEMO_PASSWORD='demo'`, lalu jalankan perintah `node` yang sama.
+Gambarnya ada di `demo/screenshots/`; [demo/README.md](demo/README.md) menjelaskan setiap langkah config tersebut. Di Windows PowerShell, isi variabelnya dulu: `$env:DEMO_PASSWORD='demo'`, lalu jalankan `gushot`.
+
+Baris `npm install` kedua menambahkan perintah `gushot`. Tanpa itu, pakai `node <path>/shot.cjs` sebagai gantinya. Kalau nama config tidak disebut, `gushot` memakai `gushot.json` di folder saat ini.
 
 ## Menulis config
 
@@ -151,11 +154,12 @@ Kunci config juga bisa ditulis dalam bahasa Indonesia (`buka`, `klik`, `sorot`, 
 ## Menjalankan
 
 ```bash
-node <path>/shot.cjs panduan.json             # semua shot
-node <path>/shot.cjs panduan.json 03 login    # hanya shot yang namanya mengandung "03" atau "login"
-node <path>/shot.cjs panduan.json --check     # jalankan langkah, tanpa menyimpan gambar
-node <path>/shot.cjs panduan.json --md kerangka.md   # sekaligus menulis kerangka Markdown
-node <path>/shot.cjs panduan.json --check --guide panduan.md   # cek gambar dan keterangan panduan terhadap config
+gushot                             # semua shot di ./gushot.json
+gushot panduan.json                # semua shot di config lain
+gushot 03 login                    # hanya shot yang namanya mengandung "03" atau "login"
+gushot --check                     # jalankan langkah, tanpa menyimpan gambar
+gushot --md kerangka.md            # sekaligus menulis kerangka Markdown
+gushot --check --guide panduan.md  # cek gambar dan keterangan panduan terhadap config
 ```
 
 - Setiap shot mencetak `OK <file>` atau `FAIL <nama> - <alasan>`. Shot yang gagal tidak menghentikan yang lain.
@@ -232,14 +236,14 @@ Lalu di proyek Anda: `/guide-screenshots buatkan screenshot halaman login dan da
 Sebagian besar agen membaca skill dari folder `skills`. Salin folder `guide-screenshots` ke sana:
 
 ```bash
-git clone https://github.com/rombyar/gushot.git
+git clone https://github.com/karsawave/gushot.git
 mkdir -p ~/.agents/skills
 cp -r gushot/skills/guide-screenshots ~/.agents/skills/
 ```
 
 ```powershell
 # Windows PowerShell
-git clone https://github.com/rombyar/gushot.git
+git clone https://github.com/karsawave/gushot.git
 New-Item -ItemType Directory -Force "$HOME\.agents\skills" | Out-Null
 Copy-Item -Recurse gushot\skills\guide-screenshots "$HOME\.agents\skills\"
 ```

@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Shorter command: `npm install -g ./skills/guide-screenshots/scripts` adds `gushot`, and with no config named it uses `gushot.json` in the current folder (`gushot --check`, `gushot 03 login`).
+
 ## 1.9.0 (2026-10-19)
 
 - New `--pdf <guide.html> [out.pdf]`: prints an HTML guide to PDF and fills in the page numbers of its table of contents (links in `.toc`), which Chrome cannot do from CSS. Missing link targets print a `TOC` line. Without `@page` CSS the PDF gets A4 and a page-number footer.

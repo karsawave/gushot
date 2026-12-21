@@ -36,7 +36,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 // ---------- messages (en primary, id secondary) ----------
 const MSG = {
   en: {
-    usage: 'Usage: node shot.cjs <config.json> [filter...] [--check] [--md <file>] [--guide <file>] [--login <session>]\n       node shot.cjs --pdf <guide.html> [out.pdf]',
+    usage: 'Usage: gushot [config.json] [filter...] [--check] [--md <file>] [--guide <file>] [--login <session>]\n       gushot --pdf <guide.html> [out.pdf]',
     envMissing: (k) => `Environment variable ${k} is not set`,
     noChrome: 'Chrome/Edge not found, set "chrome" in the config or the CHROME_PATH env',
     textNotFound: (t) => `text "${t}" not found`,
@@ -80,7 +80,7 @@ const MSG = {
     done: (ok, bad, out) => `\nDone: ${ok} OK, ${bad} failed. Output in ${out}`,
   },
   id: {
-    usage: 'Pemakaian: node shot.cjs <config.json> [saring...] [--check] [--md <file>] [--guide <file>] [--login <session>]\n           node shot.cjs --pdf <panduan.html> [hasil.pdf]',
+    usage: 'Pemakaian: gushot [config.json] [saring...] [--check] [--md <file>] [--guide <file>] [--login <session>]\n           gushot --pdf <panduan.html> [hasil.pdf]',
     envMissing: (k) => `Environment ${k} belum diisi`,
     noChrome: 'Chrome/Edge tidak ditemukan, isi "chrome" di konfigurasi atau env CHROME_PATH',
     textNotFound: (t) => `teks "${t}" tidak ditemukan`,
@@ -186,7 +186,10 @@ if (guideAt >= 0 && !GUIDE) { console.error(T.usage); process.exit(1); }
 const pdfAt = args.indexOf('--pdf');
 const PDF = pdfAt < 0 ? null : args.splice(pdfAt, 3).slice(1);
 if (PDF && !PDF[0]) { console.error(T.usage); process.exit(1); }
-const [configFile, ...filters] = PDF ? [] : args.filter((a) => a !== '--check');
+// The config is the first argument ending in .json; without one, gushot.json in the current folder.
+const rest = PDF ? [] : args.filter((a) => a !== '--check');
+const [configFile, ...filters] = PDF || /\.json$/i.test(rest[0] || '') ? rest
+  : fs.existsSync('gushot.json') ? ['gushot.json', ...rest] : rest;
 if (!configFile && !PDF) { console.error(T.usage); process.exit(1); }
 const configDir = PDF ? process.cwd() : path.dirname(path.resolve(configFile));
 const raw = PDF ? '{}' : fs.readFileSync(configFile, 'utf8').replace(/\{\{(\w+)\}\}/g, (_, k) => {

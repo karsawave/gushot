@@ -55,16 +55,17 @@ GuShot drives Chrome or Edge, so it works for **web apps** you can run with samp
 Get the code and install the one dependency (`puppeteer-core`, which drives your existing Chrome; it does not download a browser):
 
 ```bash
-git clone https://github.com/rombyar/gushot.git
+git clone https://github.com/karsawave/gushot.git
 cd gushot
 npm install --omit=dev --prefix skills/guide-screenshots/scripts
+npm install -g ./skills/guide-screenshots/scripts
 ```
 
 Try it on the demo app that ships with the repo:
 
 ```bash
 cd demo
-DEMO_PASSWORD=demo node ../skills/guide-screenshots/scripts/shot.cjs gushot.json
+DEMO_PASSWORD=demo gushot
 ```
 
 ```
@@ -76,7 +77,9 @@ OK    screenshots/04_mobile.png
 Done: 4 OK, 0 failed. Output in /path/to/gushot/demo/screenshots
 ```
 
-The images are in `demo/screenshots/`; [demo/README.md](demo/README.md) explains each step of that config. On Windows PowerShell, set the variable first: `$env:DEMO_PASSWORD='demo'`, then run the same `node` command.
+The images are in `demo/screenshots/`; [demo/README.md](demo/README.md) explains each step of that config. On Windows PowerShell, set the variable first: `$env:DEMO_PASSWORD='demo'`, then run `gushot`.
+
+The second `npm install` line adds the `gushot` command. Without it, use `node <path-to>/shot.cjs` in its place. With no config named, `gushot` uses `gushot.json` in the current folder.
 
 ## Writing a config
 
@@ -149,11 +152,12 @@ Every key and step, including `select`, `press`, `scrollTo`, `hide`, `theme`, an
 ## Running
 
 ```bash
-node <path-to>/shot.cjs my-guide.json             # every shot
-node <path-to>/shot.cjs my-guide.json 03 login    # only shots whose name contains "03" or "login"
-node <path-to>/shot.cjs my-guide.json --check     # run the steps, save nothing
-node <path-to>/shot.cjs my-guide.json --md guide-skeleton.md   # also write a Markdown skeleton
-node <path-to>/shot.cjs my-guide.json --check --guide guide.md # check the guide's images and captions against the config
+gushot                             # every shot in ./gushot.json
+gushot my-guide.json               # every shot in another config
+gushot 03 login                    # only shots whose name contains "03" or "login"
+gushot --check                     # run the steps, save nothing
+gushot --md guide-skeleton.md      # also write a Markdown skeleton
+gushot --check --guide guide.md    # check the guide's images and captions against the config
 ```
 
 - Each shot prints `OK <file>` or `FAIL <name> - <reason>`. A failed shot does not stop the rest.
@@ -228,14 +232,14 @@ Then, in your project: `/guide-screenshots capture the login page and the dashbo
 Most agents load skills from a `skills` folder. Copy the `guide-screenshots` folder there:
 
 ```bash
-git clone https://github.com/rombyar/gushot.git
+git clone https://github.com/karsawave/gushot.git
 mkdir -p ~/.agents/skills
 cp -r gushot/skills/guide-screenshots ~/.agents/skills/
 ```
 
 ```powershell
 # Windows PowerShell
-git clone https://github.com/rombyar/gushot.git
+git clone https://github.com/karsawave/gushot.git
 New-Item -ItemType Directory -Force "$HOME\.agents\skills" | Out-Null
 Copy-Item -Recurse gushot\skills\guide-screenshots "$HOME\.agents\skills\"
 ```
