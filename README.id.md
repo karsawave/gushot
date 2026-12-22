@@ -77,7 +77,7 @@ OK    screenshots/04_mobile.png
 Done: 4 OK, 0 failed. Output in /path/to/gushot/demo/screenshots
 ```
 
-Gambarnya ada di `demo/screenshots/`; [demo/README.md](demo/README.md) menjelaskan setiap langkah config tersebut. Di Windows PowerShell, isi variabelnya dulu: `$env:DEMO_PASSWORD='demo'`, lalu jalankan `gushot`.
+Gambarnya ada di `demo/screenshots/`; [demo/README.id.md](demo/README.id.md) menjelaskan setiap langkah config tersebut. Di Windows PowerShell, isi variabelnya dulu: `$env:DEMO_PASSWORD='demo'`, lalu jalankan `gushot`.
 
 Baris `npm install` kedua menambahkan perintah `gushot`. Tanpa itu, pakai `node <path>/shot.cjs` sebagai gantinya. Kalau nama config tidak disebut, `gushot` memakai `gushot.json` di folder saat ini.
 
