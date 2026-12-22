@@ -33,3 +33,5 @@ APP_PASSWORD=demo node ../../skills/gushot/scripts/shot.cjs example.json
 ```
 
 On Windows PowerShell, set the variable with `$env:APP_PASSWORD='demo'` first. The examples that do not log in need no variable.
+
+The tutorials use the long `node ../../skills/gushot/scripts/shot.cjs` form. If you ran `npm install -g ./skills/gushot/scripts` (see the [main README](../README.md#quick-start)), `gushot example.json` does the same.

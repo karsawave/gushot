@@ -70,7 +70,7 @@ Logging in with an OTP on every run is slow. `"keepLogin": 60` at the top of a c
       (session "admin": saved login reused)
 ```
 
-- The saved login is trusted only if the session's last `wait` selector appears. Otherwise it is deleted and the session logs in normally, so a logout or an expired cookie costs one normal login, nothing more.
+- The saved login is trusted only if the session's last `wait` selector appears. Otherwise it is deleted and the session logs in normally, so a logout or an expired cookie costs only one normal login.
 - It works for apps that keep the login in cookies or localStorage, which is almost every real app. The demo app keeps it only in memory, so the examples in these docs do not use it.
 - The file contains live session cookies. `.gushot/` gets its own `.gitignore`, but do not enable `keepLogin` on a shared machine, and delete `.gushot/` to force a fresh login.
 

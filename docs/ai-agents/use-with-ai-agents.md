@@ -65,7 +65,7 @@ An installed copy keeps its version until you update it: see [Updating](../../RE
 
 ## Your first guide
 
-Not sure what to ask? Copy this, change the lines to fit your app, and send it:
+To start, copy this, change the lines to fit your app, and send it:
 
 ```
 Use gushot to make a user guide for my app.

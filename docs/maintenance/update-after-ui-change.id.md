@@ -60,7 +60,7 @@ Changed: 2, new: 0.
 
 Setiap file dibandingkan dengan file lama yang ditimpanya. Dua shot dasbor memperlihatkan judul baru, jadi itulah gambar yang perlu diganti di panduan. `03_numbered_form.png` tidak berubah karena judul itu tertutup modal. Kalau gambar disimpan di git, `git diff --stat` menunjukkan daftar yang sama.
 
-Setelah selesai, batalkan perubahannya (`git checkout demo/app.html`) lalu jalankan lagi untuk mengembalikan gambarnya.
+Setelah selesai, batalkan perubahannya (`git checkout ../../demo/app.html`) lalu jalankan lagi untuk mengembalikan gambarnya.
 
 ## Langkah 3: jalankan ulang yang perlu saja
 
@@ -83,7 +83,7 @@ Kalau shot memakai `caption` dan `text` langkah ([tutorial 7](../guide-text/guid
 
 ## Tangkap kerusakan di CI
 
-Jalankan `--check` setiap push, supaya tombol yang namanya berubah membuat build gagal, bukan diam-diam merusak panduan. Contoh job GitHub Actions, dengan asumsi aplikasi Anda bisa dijalankan di CI dengan data contoh: `--guide docs/guide.md` juga membuat build gagal kalau panduan memakai gambar yang tidak dibuat shot mana pun, atau keterangan di panduan tidak lagi sama dengan config.
+Jalankan `--check` setiap push, supaya tombol yang namanya berubah membuat build gagal, bukan diam-diam merusak panduan. `--guide docs/guide.md` juga membuat build gagal kalau panduan memakai gambar yang tidak dibuat shot mana pun, atau keterangan di panduan tidak lagi sama dengan config. Contoh job GitHub Actions, dengan asumsi aplikasi Anda bisa dijalankan di CI dengan data contoh:
 
 ```yaml
 - run: npm ci && npm run seed && npm start &

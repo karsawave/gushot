@@ -1,6 +1,6 @@
 # GuShot
 
-[![test](https://github.com/karsawave/gushot/actions/workflows/test.yml/badge.svg)](https://github.com/karsawave/gushot/actions/workflows/test.yml)
+[![check](https://github.com/karsawave/gushot/actions/workflows/check.yml/badge.svg)](https://github.com/karsawave/gushot/actions/workflows/check.yml)
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 [English](README.md) · **Bahasa Indonesia**
@@ -268,7 +268,7 @@ Untuk agen lain, lihat [daftar agen yang mendukung skill](https://agentskills.io
 
 ### Memperbarui
 
-Salinan yang sudah terpasang tidak memperbarui dirinya sendiri, jadi agent bisa terus memakai skill lama tanpa aturan yang lebih baru. Versi yang dipakai tertulis di `version` di bagian atas `SKILL.md` skill; bandingkan dengan [Releases](https://github.com/karsawave/gushot/releases).
+Salinan yang sudah terpasang tidak memperbarui dirinya sendiri, jadi agen bisa terus memakai skill lama tanpa aturan yang lebih baru. Versi yang dipakai tertulis di `version` di bagian atas `SKILL.md` skill; bandingkan dengan [Releases](https://github.com/karsawave/gushot/releases).
 
 - Plugin Claude Code: `/plugin marketplace update gushot`, lalu perbarui GuShot dari `/plugin` (atau uninstall lalu install lagi), dan mulai sesi baru.
 - Folder skill yang disalin: `git pull` di clone Anda, salin ulang `skills/gushot` menimpa folder lama, lalu jalankan baris `npm install` dari Mulai cepat di dalamnya.
@@ -293,7 +293,7 @@ Pakai data contoh dari seeder, bukan data pelanggan asli. Data pribadi tetap di-
 ## Berkontribusi
 
 ```
-skills/gushot/   skill-nya: SKILL.md, scripts/shot.cjs, referensi, contoh config
+skills/gushot/              skill-nya: SKILL.md, scripts/shot.cjs, referensi, contoh config
 demo/                       aplikasi demo, config-nya, serta screenshot dan video hasilnya
 docs/                       tutorial, masing-masing dengan contoh config yang bisa dijalankan
 test/                       uji mandiri (tidak butuh server)

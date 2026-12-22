@@ -67,7 +67,7 @@ sequenceDiagram
 
 Shot dengan `"freshSession": true` membuka ulang sesinya di konteks browser baru (dengan `keepLogin`, dari login tersimpan). Kalau sebuah shot gagal, sesinya ditutup supaya shot berikutnya mulai dari keadaan bersih.
 
-## Tiga hal lain yang perlu diingat
+## Hal lain yang perlu diingat
 
 **Path dihitung dari file config.** `out`, `otp.file`, `cwd` milik langkah `run`, halaman lokal seperti `"./app.html"`, `chrome`, `ffmpeg`, dan folder `.gushot/` semuanya dihitung dari folder tempat file config berada, bukan dari tempat Anda menjalankan perintah.
 

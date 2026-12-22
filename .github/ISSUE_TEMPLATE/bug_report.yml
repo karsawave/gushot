@@ -26,7 +26,7 @@ body:
     id: output
     attributes:
       label: Terminal output
-      description: The full output of `node shot.cjs ...`, including any FAIL or WARN lines.
+      description: The full output of `gushot ...` (or `node shot.cjs ...`), including any FAIL or WARN lines.
       render: text
     validations:
       required: true
@@ -35,7 +35,7 @@ body:
     attributes:
       label: Environment
       description: "OS, Node version (`node --version`), browser and version, GuShot version"
-      placeholder: "Windows 11, Node 22.11, Chrome 141, GuShot 1.1.0"
+      placeholder: "Windows 11, Node 22.11, Chrome 141, GuShot 1.11.1"
     validations:
       required: true
   - type: dropdown

@@ -65,7 +65,7 @@ Salinan yang terpasang tetap di versinya sampai Anda memperbaruinya: lihat [Memp
 
 ## Juklak pertama Anda
 
-Bingung mau minta apa? Salin ini, sesuaikan isinya dengan aplikasi Anda, lalu kirim:
+Untuk mulai, salin ini, sesuaikan isinya dengan aplikasi Anda, lalu kirim:
 
 ```
 Pakai gushot untuk membuat buku panduan aplikasi saya.

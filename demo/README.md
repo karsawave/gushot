@@ -32,6 +32,8 @@ DEMO_PASSWORD=demo node ../skills/gushot/scripts/shot.cjs gushot.json
 $env:DEMO_PASSWORD='demo'; node ../skills/gushot/scripts/shot.cjs gushot.json
 ```
 
+With the `gushot` command installed (see the [main README](../README.md#quick-start)), `DEMO_PASSWORD=demo gushot` in this folder does the same, because it picks up `gushot.json`.
+
 The four PNGs in `screenshots/` are overwritten. Any password works; the demo app does not check it. To watch the browser do the steps, add `"headless": false` to `gushot.json`.
 
 ## What the config does
@@ -61,7 +63,7 @@ Aplikasi pesanan fiktif "Kedai Orders" dalam satu file HTML, beserta config GuSh
 | [`app.html`](app.html) | aplikasinya: login, kode 6 digit via email, dasbor berisi data pelanggan, dan modal "New order" |
 | [`gushot.json`](gushot.json) | config yang login lalu mengambil empat screenshot |
 | [`screenshots/`](screenshots/) | hasilnya, ikut di-commit supaya bisa dilihat tanpa menjalankan apa pun |
-| [`gushot-demo.mp4`](gushot-demo.mp4), [`gushot-demo.gif`](gushot-demo.gif) | rekaman 30 detik saat dijalankan |
+| [`gushot-demo.mp4`](gushot-demo.mp4), [`gushot-demo.gif`](gushot-demo.gif) | rekaman 30 detik saat dijalankan, ditampilkan di README utama |
 | [`record/`](record/) | skrip pembuat video: `node demo/record/record.cjs` dari folder utama repo (butuh ffmpeg) |
 
 ### Menjalankan
@@ -83,6 +85,8 @@ DEMO_PASSWORD=demo node ../skills/gushot/scripts/shot.cjs gushot.json
 # Windows PowerShell
 $env:DEMO_PASSWORD='demo'; node ../skills/gushot/scripts/shot.cjs gushot.json
 ```
+
+Kalau perintah `gushot` sudah dipasang (lihat [README utama](../README.id.md#mulai-cepat)), `DEMO_PASSWORD=demo gushot` di folder ini hasilnya sama, karena otomatis memakai `gushot.json`.
 
 Keempat PNG di `screenshots/` akan ditimpa. Password apa saja bisa dipakai karena aplikasi demo tidak memeriksanya. Untuk melihat browser menjalankan langkah-langkahnya, tambahkan `"headless": false` di `gushot.json`.
 

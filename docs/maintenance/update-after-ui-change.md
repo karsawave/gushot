@@ -60,7 +60,7 @@ Changed: 2, new: 0.
 
 Each file is compared with the one it replaces. The two dashboard shots show the new heading, so those are the images to replace in the guide. `03_numbered_form.png` is unchanged because the modal covers the heading. If you keep the images in git, `git diff --stat` shows the same list.
 
-Undo the edit afterwards (`git checkout demo/app.html`) and run again to restore the images.
+Undo the edit afterwards (`git checkout ../../demo/app.html`) and run again to restore the images.
 
 ## Step 3: rerun only what you touched
 

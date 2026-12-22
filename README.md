@@ -1,6 +1,6 @@
 # GuShot
 
-[![test](https://github.com/karsawave/gushot/actions/workflows/test.yml/badge.svg)](https://github.com/karsawave/gushot/actions/workflows/test.yml)
+[![check](https://github.com/karsawave/gushot/actions/workflows/check.yml/badge.svg)](https://github.com/karsawave/gushot/actions/workflows/check.yml)
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 **English** · [Bahasa Indonesia](README.id.md)
@@ -293,7 +293,7 @@ Indonesian config keys (`buka`, `klik`, `sorot`, ...) work as aliases of the Eng
 ## Contributing
 
 ```
-skills/gushot/   the skill: SKILL.md, scripts/shot.cjs, references, example config
+skills/gushot/              the skill: SKILL.md, scripts/shot.cjs, references, example config
 demo/                       demo app, its config, and the screenshots/video it produces
 docs/                       tutorials, each with a runnable example config
 test/                       self-test (no server needed)

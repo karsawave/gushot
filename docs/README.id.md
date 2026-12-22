@@ -33,3 +33,5 @@ APP_PASSWORD=demo node ../../skills/gushot/scripts/shot.cjs example.json
 ```
 
 Di Windows PowerShell, isi variabelnya dulu dengan `$env:APP_PASSWORD='demo'`. Contoh yang tidak login tidak butuh variabel apa pun. Tambahkan `"lang": "id"` di config (atau env `GUSHOT_LANG=id`) supaya pesan terminal berbahasa Indonesia.
+
+Tutorial memakai bentuk panjang `node ../../skills/gushot/scripts/shot.cjs`. Kalau Anda sudah menjalankan `npm install -g ./skills/gushot/scripts` (lihat [README utama](../README.id.md#mulai-cepat)), `gushot example.json` hasilnya sama.

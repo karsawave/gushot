@@ -67,7 +67,7 @@ sequenceDiagram
 
 A shot with `"freshSession": true` starts its session again in a new browser context (with `keepLogin`, from the saved login). If a shot fails, its session is closed so the next shot starts clean.
 
-## Three more things to keep in mind
+## More things to keep in mind
 
 **Paths are relative to the config file.** `out`, `otp.file`, a `run` step's `cwd`, a local page like `"./app.html"`, `chrome`, `ffmpeg`, and the `.gushot/` folder all resolve from the folder that holds the config, not from where you run the command.
 

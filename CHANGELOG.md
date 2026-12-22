@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Releases are published by a workflow with `gushot.skill` attached. CI also validates the skill, compares the version numbers, and scans for banned typography.
+
 ## 1.11.1 (2026-12-21)
 
 - New social preview image (`.github/social-preview.png`): what GuShot does in one line, a real screenshot from the demo, and real `gushot` output.
