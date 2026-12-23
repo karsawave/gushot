@@ -1,6 +1,7 @@
 # GuShot
 
 [![check](https://github.com/karsawave/gushot/actions/workflows/check.yml/badge.svg)](https://github.com/karsawave/gushot/actions/workflows/check.yml)
+[![release](https://img.shields.io/github/v/release/karsawave/gushot)](https://github.com/karsawave/gushot/releases)
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 **English** · [Bahasa Indonesia](README.id.md)

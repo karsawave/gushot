@@ -4,6 +4,7 @@
 
 - Releases are published by a workflow with `gushot.skill` attached. CI also validates the skill, compares the version numbers, and scans for banned typography.
 - The demo README is split into `demo/README.md` (English) and `demo/README.id.md` (Indonesian), like the other docs.
+- README: release badge.
 
 ## 1.11.1 (2026-12-21)
 
