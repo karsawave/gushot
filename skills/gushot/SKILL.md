@@ -4,7 +4,7 @@ description: GuShot (Guide User Shot). Capture screenshots for web app user guid
 license: MIT
 compatibility: Requires Node.js 18+, npm, a local Chrome or Edge, and shell access to run commands. Works with any agent that supports Agent Skills.
 metadata:
-  version: "1.11.2"
+  version: "1.11.3"
   author: karsawave
   repository: https://github.com/karsawave/gushot
 ---

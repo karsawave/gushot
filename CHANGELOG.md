@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.11.3 (2026-12-31)
 
 - `SKILL.md` names the author and repository, and the description says what the skill is not for
 - The `gushot-runner` description puts any caller first, with kwav as an example
