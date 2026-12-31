@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- README: "Related skills" lists kvarti, for articles
+
 ## 1.11.3 (2026-12-31)
 
 - `SKILL.md` names the author and repository, and the description says what the skill is not for
