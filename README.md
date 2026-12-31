@@ -304,6 +304,7 @@ GuShot works on its own. These skills from the same family are optional, and eac
 | [kvemo](https://github.com/karsawave/kvemo) | History of audit findings: open, fixed, back again |
 | [kvmap](https://github.com/karsawave/kvmap) | What a change to a function or file can touch |
 | [kvidi](https://github.com/karsawave/kvidi) | Videos, app demos, and tutorials |
+| [kvarti](https://github.com/karsawave/kvarti) | Articles for a blog or website, with SEO and GEO metadata |
 
 ## Contributing
 
