@@ -2,6 +2,8 @@
 
 This repo is one Agent Skill, `skills/gushot/`, and one subagent, `agents/gushot-runner.md`. kwav uses them for `/kwav guide`. To take screenshots, follow the skill's `SKILL.md`. The rules below are for changing the skill itself.
 
+This skill must work on its own and when any agent or skill calls it. kwav is one caller, never a requirement: do not make a step depend on kwav being installed, on its files, or on another skill. Anything from another skill is optional input with a fallback, and the subagent talks about "the caller", not kwav.
+
 ## Code style
 
 Write code that a programmer who has never seen this repo can follow.
