@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- `SKILL.md` names the author and repository, and the description says what the skill is not for
+- The `gushot-runner` description puts any caller first, with kwav as an example
+- README: "Related skills" lists the other skills of the family
+
 ## 1.11.2 (2026-12-28)
 
 - Releases are published by a workflow with `gushot.skill` attached. CI also validates the skill, compares the version numbers, and scans for banned typography.

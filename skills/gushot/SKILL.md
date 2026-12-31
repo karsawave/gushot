@@ -1,13 +1,15 @@
 ---
 name: gushot
-description: Capture screenshots for web app user guides, tutorials, manuals, and illustrated docs automatically with a bundled Node script driven by a JSON config (login with OTP, clicks, modals, blur of sensitive data, highlight boxes, mobile sizes). Use when asked to create, add, or update screenshots for a user guide, tutorial, manual, onboarding doc, or step-by-step documentation of any web application (also "screenshot panduan", "juklak", "buku panduan").
+description: GuShot (Guide User Shot). Capture screenshots for web app user guides, tutorials, manuals, and illustrated docs automatically with a bundled Node script driven by a JSON config (login with OTP, clicks, modals, blur of sensitive data, highlight boxes, mobile sizes). Use when asked to create, add, or update screenshots for a user guide, tutorial, manual, onboarding doc, or step-by-step documentation of any web application (also "screenshot panduan", "juklak", "buku panduan"). Not for a single ad hoc screenshot or for testing a web app.
 license: MIT
 compatibility: Requires Node.js 18+, npm, a local Chrome or Edge, and shell access to run commands. Works with any agent that supports Agent Skills.
 metadata:
   version: "1.11.2"
+  author: karsawave
+  repository: https://github.com/karsawave/gushot
 ---
 
-# Guide screenshots
+# GuShot · Guide User Shot
 
 All paths below are relative to **this skill's folder** (the folder containing this SKILL.md). Resolve them to absolute paths before running commands from the user's project. Below, `<SKILL>` = that absolute folder.
 
