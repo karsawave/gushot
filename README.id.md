@@ -20,6 +20,7 @@ GuShot (Guide User Shot) membuat screenshot untuk buku panduan aplikasi web. Hal
 - [Menjalankan](#menjalankan)
 - [Dipakai lewat agen AI](#dipakai-lewat-agen-ai)
 - [Masalah umum](#masalah-umum)
+- [Skill terkait](#skill-terkait)
 - [Berkontribusi](#berkontribusi)
 
 Tutorial langkah demi langkah, lengkap dengan contoh yang bisa dijalankan dan diagram alur, ada di [docs/](docs/README.id.md).
@@ -291,6 +292,18 @@ Plugin Claude Code juga memasang subagent `gushot-runner` ([agents/gushot-runner
 | `Chrome/Edge not found` | Isi `CHROME_PATH` atau `"chrome"` di config dengan path browser |
 
 Pakai data contoh dari seeder, bukan data pelanggan asli. Data pribadi tetap di-blur.
+
+## Skill terkait
+
+GuShot bisa dipakai sendiri. Skill lain dari keluarga yang sama ini opsional, masing-masing di repo sendiri:
+
+| Skill | Kegunaan |
+|---|---|
+| [kwav](https://github.com/karsawave/kwav) | Mengaudit seluruh proyek atau satu bidang, lalu menyimpan laporan |
+| [kvgate](https://github.com/karsawave/kvgate) | Verdict atas perubahan sebelum merge atau deploy |
+| [kvemo](https://github.com/karsawave/kvemo) | Riwayat temuan audit: terbuka, diperbaiki, muncul lagi |
+| [kvmap](https://github.com/karsawave/kvmap) | Apa saja yang terkena perubahan sebuah fungsi atau file |
+| [kvidi](https://github.com/karsawave/kvidi) | Video, demo aplikasi, dan tutorial |
 
 ## Berkontribusi
 

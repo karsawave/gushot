@@ -1,6 +1,6 @@
 ---
 name: gushot-runner
-description: Runs the gushot skill for one config (capture, --check, --md, --guide) in its own context and returns a short summary of the result. Used by kwav for /kwav guide, or by any agent that wants screenshots without filling its own context with browser output.
+description: Runs the gushot skill for one config (capture, --check, --md, --guide) in its own context and returns a short summary of the result. For any agent or skill (kwav calls it for /kwav guide) that wants screenshots without filling its own context with browser output.
 tools: Read, Write, Edit, Glob, Grep, Bash
 skills: gushot
 ---

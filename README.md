@@ -20,6 +20,7 @@ GuShot (Guide User Shot) takes the screenshots for a web app's user guide. You d
 - [Running](#running)
 - [Using it with an AI agent](#using-it-with-an-ai-agent)
 - [Troubleshooting](#troubleshooting)
+- [Related skills](#related-skills)
 - [Contributing](#contributing)
 
 Step-by-step tutorials with runnable examples and flow diagrams are in [docs/](docs/README.md).
@@ -291,6 +292,18 @@ Use sample data from seeders, not real customer data. Blur anything personal any
 ## Indonesian
 
 Indonesian config keys (`buka`, `klik`, `sorot`, ...) work as aliases of the English ones, see [aliases-id.md](skills/gushot/references/aliases-id.md). `"lang": "id"` or `GUSHOT_LANG=id` switches the terminal messages to Indonesian.
+
+## Related skills
+
+GuShot works on its own. These skills from the same family are optional, and each has its own repo:
+
+| Skill | Use it for |
+|---|---|
+| [kwav](https://github.com/karsawave/kwav) | Audit a whole project or one area, and save a report |
+| [kvgate](https://github.com/karsawave/kvgate) | Verdict on a change before a merge or deploy |
+| [kvemo](https://github.com/karsawave/kvemo) | History of audit findings: open, fixed, back again |
+| [kvmap](https://github.com/karsawave/kvmap) | What a change to a function or file can touch |
+| [kvidi](https://github.com/karsawave/kvidi) | Videos, app demos, and tutorials |
 
 ## Contributing
 
